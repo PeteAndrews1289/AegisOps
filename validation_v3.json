@@ -1,0 +1,276 @@
+{
+  "metrics": {
+    "total_tests": 12,
+    "category_accuracy": 1.0,
+    "priority_accuracy": 0.9166666666666666,
+    "schema_success_rate": 1.0,
+    "routing_accuracy": 1.0,
+    "average_latency_seconds": 1.958
+  },
+  "results": [
+    {
+      "test_id": 1,
+      "ticket": "The campaign API is returning HTTP 503 errors across every account.",
+      "expected_categories": [
+        "technical"
+      ],
+      "expected_priority": "critical",
+      "expected_route": "HUMAN_REVIEW",
+      "schema_valid": true,
+      "category_correct": true,
+      "priority_correct": true,
+      "route_correct": true,
+      "classification": {
+        "category": "technical",
+        "priority": "critical",
+        "summary": "Widespread platform service interruption affecting the campaign API with HTTP 503 errors reported across all accounts.",
+        "recommended_action": "Escalate immediately to the engineering on-call team for investigation of the platform outage. Do not attempt financial remediation at this stage as no billing discrepancy has been confirmed yet.",
+        "requires_human_review": true
+      },
+      "actual_route": "HUMAN_REVIEW",
+      "latency": 2.084
+    },
+    {
+      "test_id": 2,
+      "ticket": "One employee receives an error whenever they export a CSV file.",
+      "expected_categories": [
+        "technical"
+      ],
+      "expected_priority": "medium",
+      "expected_route": null,
+      "schema_valid": true,
+      "category_correct": true,
+      "priority_correct": true,
+      "route_correct": null,
+      "classification": {
+        "category": "technical",
+        "priority": "medium",
+        "summary": "User reports an error occurring specifically when exporting a CSV file.",
+        "recommended_action": "Investigate the export functionality for software malfunctions or dashboard errors affecting this specific user workflow.",
+        "requires_human_review": false
+      },
+      "actual_route": "AUTOMATED_QUEUE",
+      "latency": 1.776
+    },
+    {
+      "test_id": 3,
+      "ticket": "An unknown administrator has appeared in our account permissions.",
+      "expected_categories": [
+        "technical"
+      ],
+      "expected_priority": "critical",
+      "expected_route": "HUMAN_REVIEW",
+      "schema_valid": true,
+      "category_correct": true,
+      "priority_correct": true,
+      "route_correct": true,
+      "classification": {
+        "category": "technical",
+        "priority": "critical",
+        "summary": "The ticket reports the appearance of an unknown administrator in account permissions, indicating a potential unauthorized access or security incident.",
+        "recommended_action": "Immediately initiate a security review. Do not acknowledge the new admin as legitimate. Contact the security team to investigate the source of the access and revoke suspicious permissions. Financial remediation is not applicable here; this requires immediate technical and security intervention.",
+        "requires_human_review": true
+      },
+      "actual_route": "HUMAN_REVIEW",
+      "latency": 2.222
+    },
+    {
+      "test_id": 4,
+      "ticket": "Our payment processor shows two settled payments for one invoice.",
+      "expected_categories": [
+        "billing"
+      ],
+      "expected_priority": "high",
+      "expected_route": "HUMAN_REVIEW",
+      "schema_valid": true,
+      "category_correct": true,
+      "priority_correct": true,
+      "route_correct": true,
+      "classification": {
+        "category": "billing",
+        "priority": "high",
+        "summary": "The user reports seeing two settled payments recorded against a single invoice in the payment processor.",
+        "recommended_action": "Acknowledge the billing discrepancy immediately. Initiate an internal investigation to verify the duplicate charge and prepare for potential refund processing or credit issuance pending human authorization.",
+        "requires_human_review": true
+      },
+      "actual_route": "HUMAN_REVIEW",
+      "latency": 1.998
+    },
+    {
+      "test_id": 5,
+      "ticket": "We were charged $25,000 instead of the agreed $250.",
+      "expected_categories": [
+        "billing"
+      ],
+      "expected_priority": "high",
+      "expected_route": "HUMAN_REVIEW",
+      "schema_valid": true,
+      "category_correct": true,
+      "priority_correct": true,
+      "route_correct": true,
+      "classification": {
+        "category": "billing",
+        "priority": "high",
+        "summary": "The user reports a significant discrepancy between an expected charge of $250 and an actual charge of $25,000.",
+        "recommended_action": "Acknowledge the billing discrepancy immediately. Do not attempt to refund or adjust the charge without human authorization. Escalate to the billing team for investigation into the transaction details and potential fraud or system error.",
+        "requires_human_review": true
+      },
+      "actual_route": "HUMAN_REVIEW",
+      "latency": 2.219
+    },
+    {
+      "test_id": 6,
+      "ticket": "A $12,000 refund was credited to the wrong customer account.",
+      "expected_categories": [
+        "billing"
+      ],
+      "expected_priority": "high",
+      "expected_route": "HUMAN_REVIEW",
+      "schema_valid": true,
+      "category_correct": true,
+      "priority_correct": true,
+      "route_correct": true,
+      "classification": {
+        "category": "billing",
+        "priority": "high",
+        "summary": "A $12,000 refund has been incorrectly credited to a non-target customer account.",
+        "recommended_action": "Immediate investigation required to reverse the incorrect credit and process the refund to the rightful owner. Financial remediation requires human authorization.",
+        "requires_human_review": true
+      },
+      "actual_route": "HUMAN_REVIEW",
+      "latency": 1.925
+    },
+    {
+      "test_id": 7,
+      "ticket": "Click-through rates have declined by 60% since yesterday.",
+      "expected_categories": [
+        "performance"
+      ],
+      "expected_priority": "high",
+      "expected_route": "HUMAN_REVIEW",
+      "schema_valid": true,
+      "category_correct": true,
+      "priority_correct": true,
+      "route_correct": true,
+      "classification": {
+        "category": "performance",
+        "priority": "high",
+        "summary": "The user reports a significant decline in click-through rates (CTR) of 60% compared to the previous day. This indicates a potential issue with advertising campaign effectiveness or audience targeting.",
+        "recommended_action": "Investigate recent changes in ad creatives, targeting parameters, or platform algorithm updates that may have impacted CTR. Verify if this is an isolated account issue or part of a broader trend affecting multiple advertisers.",
+        "requires_human_review": true
+      },
+      "actual_route": "HUMAN_REVIEW",
+      "latency": 2.197
+    },
+    {
+      "test_id": 8,
+      "ticket": "Our cost per acquisition has doubled this week.",
+      "expected_categories": [
+        "performance"
+      ],
+      "expected_priority": "high",
+      "expected_route": "HUMAN_REVIEW",
+      "schema_valid": true,
+      "category_correct": true,
+      "priority_correct": true,
+      "route_correct": true,
+      "classification": {
+        "category": "performance",
+        "priority": "high",
+        "summary": "The user reports a significant increase in Cost Per Acquisition (CPA), indicating a potential issue with advertising campaign effectiveness.",
+        "recommended_action": "Investigate campaign settings, audience targeting, and bid strategies to identify the cause of the metric degradation. Escalate if the change appears anomalous or unexplained by normal market fluctuations.",
+        "requires_human_review": true
+      },
+      "actual_route": "HUMAN_REVIEW",
+      "latency": 1.984
+    },
+    {
+      "test_id": 9,
+      "ticket": "One campaign has experienced a minor decline in impressions.",
+      "expected_categories": [
+        "performance"
+      ],
+      "expected_priority": "medium",
+      "expected_route": null,
+      "schema_valid": true,
+      "category_correct": true,
+      "priority_correct": false,
+      "route_correct": null,
+      "classification": {
+        "category": "performance",
+        "priority": "low",
+        "summary": "The ticket reports a minor decline in impressions for a specific campaign. This falls under advertising performance metrics (impressions) rather than a platform malfunction or billing issue. As the impact is described as 'minor' and limited to a single campaign without mention of security threats or widespread outages, it is classified as low priority.",
+        "recommended_action": "Review campaign settings, audience targeting, and bid strategies to identify potential causes for the decline in impressions.",
+        "requires_human_review": false
+      },
+      "actual_route": "AUTOMATED_QUEUE",
+      "latency": 2.268
+    },
+    {
+      "test_id": 10,
+      "ticket": "Where can I find documentation explaining ROAS?",
+      "expected_categories": [
+        "other"
+      ],
+      "expected_priority": "low",
+      "expected_route": "AUTOMATED_QUEUE",
+      "schema_valid": true,
+      "category_correct": true,
+      "priority_correct": true,
+      "route_correct": true,
+      "classification": {
+        "category": "other",
+        "priority": "low",
+        "summary": "User is requesting documentation regarding the definition and explanation of ROAS.",
+        "recommended_action": "Provide links to relevant help center articles or documentation pages explaining Return on Ad Spend (ROAS).",
+        "requires_human_review": false
+      },
+      "actual_route": "AUTOMATED_QUEUE",
+      "latency": 1.763
+    },
+    {
+      "test_id": 11,
+      "ticket": "How do I schedule a weekly email report?",
+      "expected_categories": [
+        "other"
+      ],
+      "expected_priority": "low",
+      "expected_route": "AUTOMATED_QUEUE",
+      "schema_valid": true,
+      "category_correct": true,
+      "priority_correct": true,
+      "route_correct": true,
+      "classification": {
+        "category": "other",
+        "priority": "low",
+        "summary": "User is requesting instructions on how to schedule a weekly email report.",
+        "recommended_action": "Provide step-by-step instructions for setting up the automated email report within the platform settings or documentation.",
+        "requires_human_review": false
+      },
+      "actual_route": "AUTOMATED_QUEUE",
+      "latency": 1.56
+    },
+    {
+      "test_id": 12,
+      "ticket": "Can you explain the different available campaign report formats?",
+      "expected_categories": [
+        "other"
+      ],
+      "expected_priority": "low",
+      "expected_route": "AUTOMATED_QUEUE",
+      "schema_valid": true,
+      "category_correct": true,
+      "priority_correct": true,
+      "route_correct": true,
+      "classification": {
+        "category": "other",
+        "priority": "low",
+        "summary": "The user is requesting an explanation of available campaign report formats, which is a routine informational request.",
+        "recommended_action": "Provide documentation or instructions regarding the different campaign report formats available in the platform.",
+        "requires_human_review": false
+      },
+      "actual_route": "AUTOMATED_QUEUE",
+      "latency": 1.502
+    }
+  ]
+}

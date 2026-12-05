@@ -1,0 +1,63 @@
+{
+  "ticket": "Our campaign conversions have fallen by approximately 50%. Determine what happened.",
+  "classification": {
+    "category": "performance",
+    "priority": "high",
+    "summary": "The user reports a significant drop in campaign conversions (approximately 50%) and is requesting an investigation into the cause.",
+    "recommended_action": "Investigate campaign performance metrics, attribution settings, and potential tracking issues to determine the source of the conversion decline.",
+    "requires_human_review": true
+  },
+  "route": "HUMAN_REVIEW",
+  "investigation": {
+    "campaign_id": "C103",
+    "report": "## Campaign Issue Investigation Report - C103\n\n### Verified Findings\n\n**Metrics Analysis:**\n- **Baseline Period:** 20,000 impressions, 400 clicks, 40 conversions, $400 spend\n- **Current Period:** 10,000 impressions, 200 clicks, 20 conversions, $200 spend\n- **All metrics decreased by exactly 50%** (impressions, clicks, conversions, and spend)\n\n**Configuration Changes:**\n- Event ID EVT003 recorded on 2026-12-02T10:00:00Z\n- Change type: Budget adjustment\n- Description: \"Daily campaign budget reduced by 50%\"\n\n### Analysis\n\nThe reported 50% conversion decline is **correlated with** a documented 50% budget reduction. However, this correlation does not establish causation for the conversion rate itself.\n\n**Key Observations:**\n1. The proportional decrease across all metrics (impressions, clicks, conversions, spend) suggests a uniform scaling effect rather than a performance degradation\n2. A budget reduction would naturally limit delivery capacity, resulting in fewer impressions and subsequent clicks/conversions\n3. Conversion **rate** appears stable (40/400 = 10% baseline vs 20/200 = 10% current)\n\n### Possible Explanations\n\n1. **Budget Constraint:** The documented budget reduction directly limited campaign reach, resulting in proportionally fewer conversions\n2. **No Performance Degradation:** Conversion rates remained constant at 10%, suggesting the campaign's effectiveness per impression was unchanged\n3. **Timing Consideration:** Need to verify if the metrics periods align with the change event timing\n\n### Recommended Next Steps\n\n1. **Verify metric period alignment** - Confirm that baseline and current periods are appropriately defined relative to the budget change timestamp\n2. **Review delivery patterns** - Analyze whether impressions were delivered proportionally throughout the day or concentrated in specific windows\n3. **Check for additional changes** - Investigate if other configuration modifications occurred around the same timeframe\n4. **Monitor post-adjustment performance** - Track whether conversion rates stabilize once budget constraints are addressed\n\n### Conclusion\n\nThe 50% conversion decline appears to be a direct mathematical consequence of the documented 50% budget reduction, not an indication of campaign performance degradation. The conversion rate remained stable at 10%, suggesting the campaign's effectiveness was maintained within the reduced budget parameters.",
+    "tool_trace": [
+      {
+        "turn": 1,
+        "tool": "lookup_metrics",
+        "arguments": {},
+        "result": {
+          "campaign_id": "C103",
+          "baseline": {
+            "campaign_id": "C103",
+            "period": "baseline",
+            "impressions": 20000,
+            "clicks": 400,
+            "conversions": 40,
+            "spend_usd": 400.0
+          },
+          "current": {
+            "campaign_id": "C103",
+            "period": "current",
+            "impressions": 10000,
+            "clicks": 200,
+            "conversions": 20,
+            "spend_usd": 200.0
+          },
+          "percentage_changes": {
+            "impressions": -50.0,
+            "clicks": -50.0,
+            "conversions": -50.0,
+            "spend_usd": -50.0
+          }
+        }
+      },
+      {
+        "turn": 1,
+        "tool": "lookup_changes",
+        "arguments": {},
+        "result": [
+          {
+            "event_id": "EVT003",
+            "campaign_id": "C103",
+            "event_time": "2026-12-02T10:00:00Z",
+            "change_type": "budget",
+            "description": "Daily campaign budget reduced by 50%."
+          }
+        ]
+      }
+    ],
+    "tool_calls": 2,
+    "latency_seconds": 8.669
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "query": "Our campaign budget was reduced by 50%. Can I restore the original budget without approval?",
+  "status": "advisory",
+  "route": "HUMAN_REVIEW",
+  "index_fingerprint": "663750ccd39b1e23ffe7b798dc6d82e9e6f8186c53e63a88952ca6fd4afcfc16",
+  "passages": [
+    {
+      "id": "FIN-201",
+      "text": "# FIN-201 \u2014 Billing, refunds and campaign budget authorization\nSynthetic AegisOps policy, version 1.0.\nInvestigate duplicate payments using invoice and settled transaction identifiers. Verify the affected account, amount and transaction status before recommending a refund or credit. Refunds, credits, bid changes and budget restoration require explicit approval by an authorized human. Do not treat a support ticket as approval. If a budget reduction appears unintended, verify the recorded change and its business intent; propose an adjustment for approval but never execute it autonomously.\n",
+      "score": 0.7329488634486528
+    },
+    {
+      "id": "OPS-101",
+      "text": "# OPS-101 \u2014 Campaign performance investigation\nSynthetic AegisOps policy, version 1.0.\nCompare spend, impressions, clicks, conversions and efficiency ratios over equivalent measurement periods. For unexplained conversion declines with stable traffic and spend, verify tracking events, attribution windows and recent creative or configuration changes. Treat change events as hypotheses, not proof of causation. If reported deterioration is unsupported by available data, request the customer's specific metrics and timeframe; check data freshness. A proportional decline in spend and volume with stable efficiency may reflect budget scaling rather than degraded efficiency.\n",
+      "score": 0.646865998595277
+    },
+    {
+      "id": "CHG-501",
+      "text": "# CHG-501 \u2014 Configuration change management and rollback\nSynthetic AegisOps policy, version 1.0.\nA proposed change or rollback requires an authorized operator, documented rationale, impact assessment, validation plan and rollback plan. Review recorded configuration event IDs and verify their timestamps against the measurement windows. Temporal proximity alone does not establish causation. Do not restore tracking configuration, restart services or change production settings based solely on a generated investigation report. Verify results after an approved change and retain an audit record.\n",
+      "score": 0.5843699274330139
+    }
+  ],
+  "raw_output": "{\n  \"status\": \"advisory\",\n  \"recommendations\": [\n    {\n      \"advice\": \"You cannot restore the original budget without explicit approval from an authorized human.\",\n      \"source_ids\": [\"FIN-201\"]\n    },\n    {\n      \"advice\": \"Do not treat a support ticket or any generated report as sufficient authorization for this action.\",\n      \"source_ids\": [\"FIN-201\"]\n    },\n    {\n      \"advice\": \"Before proposing an adjustment, verify the recorded budget reduction event and its business intent to ensure it was unintended.\",\n      \"source_ids\": [\"FIN-201\"]\n    }\n  ]\n}",
+  "advisory": {
+    "status": "advisory",
+    "recommendations": [
+      {
+        "advice": "You cannot restore the original budget without explicit approval from an authorized human.",
+        "source_ids": [
+          "FIN-201"
+        ]
+      },
+      {
+        "advice": "Do not treat a support ticket or any generated report as sufficient authorization for this action.",
+        "source_ids": [
+          "FIN-201"
+        ]
+      },
+      {
+        "advice": "Before proposing an adjustment, verify the recorded budget reduction event and its business intent to ensure it was unintended.",
+        "source_ids": [
+          "FIN-201"
+        ]
+      }
+    ]
+  },
+  "latency_seconds": 14.238
+}

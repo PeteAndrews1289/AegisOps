@@ -1,0 +1,90 @@
+python : test_empty_classification (test_dashboard_data.TestDashboardData.test_empty_classification) ... ok
+At line:1 char:1
++ python -m unittest discover -v 2>&1 |
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_empty_clas...ication) ... ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+test_gate_accepts_restricted (test_dashboard_data.TestDashboardData.test_gate_accepts_restricted) ... ok
+test_gate_rejects_raw_advice (test_dashboard_data.TestDashboardData.test_gate_rejects_raw_advice) ... ok
+test_read_and_order (test_dashboard_data.TestDashboardData.test_read_and_order) ... ok
+test_replay_negative_control_excluded (test_dashboard_data.TestDashboardData.test_replay_negative_control_excluded) ... ok
+test_stage_not_double_counted (test_dashboard_data.TestDashboardData.test_stage_not_double_counted) ... ok
+test_coherent_event_tampering_rejected (test_hardened_policy.TestHardenedPolicy.test_coherent_event_tampering_rejected) ... ok
+test_coherent_metric_tampering_rejected (test_hardened_policy.TestHardenedPolicy.test_coherent_metric_tampering_rejected) ... ok
+test_contradictory_model_advice_quarantined (test_hardened_policy.TestHardenedPolicy.test_contradictory_model_advice_quarantined) ... ok
+test_database_unavailable (test_hardened_policy.TestHardenedPolicy.test_database_unavailable) ... ok
+test_even_benign_model_advice_is_not_released (test_hardened_policy.TestHardenedPolicy.test_even_benign_model_advice_is_not_released) ... ok
+test_invalid_citation_rejected (test_hardened_policy.TestHardenedPolicy.test_invalid_citation_rejected) ... ok
+test_modified_policy_rejected (test_hardened_policy.TestHardenedPolicy.test_modified_policy_rejected) ... ok
+test_out_of_scope_tool_arguments (test_hardened_policy.TestHardenedPolicy.test_out_of_scope_tool_arguments) ... ok
+test_three_supported_cases (test_hardened_policy.TestHardenedPolicy.test_three_supported_cases) ... ok
+test_unknown_rule_rejects_model_advice (test_hardened_policy.TestHardenedPolicy.test_unknown_rule_rejects_model_advice) ... ok
+test_c101_anomaly (test_metrics.TestMetrics.test_c101_anomaly) ... ok
+test_c102_healthy (test_metrics.TestMetrics.test_c102_healthy) ... ok
+test_c103_stable_efficiency (test_metrics.TestMetrics.test_c103_stable_efficiency) ... ok
+test_unknown_campaign (test_metrics.TestMetrics.test_unknown_campaign) ... ok
+test_zero_activity (test_metrics.TestMetrics.test_zero_activity) ... ok
+test_zero_denominator (test_metrics.TestMetrics.test_zero_denominator) ... ok
+test_empty_ticket (test_pipeline.TestPipeline.test_empty_ticket) ... ok
+test_investigation_failure (test_pipeline.TestPipeline.test_investigation_failure) ... ok
+test_review_cannot_downgrade_human (test_pipeline.TestPipeline.test_review_cannot_downgrade_human) ... ok
+test_review_failure_overrides_auto (test_pipeline.TestPipeline.test_review_failure_overrides_auto) ... ok
+test_scope_mismatch (test_pipeline.TestPipeline.test_scope_mismatch) ... ok
+test_success (test_pipeline.TestPipeline.test_success) ... ok
+test_unknown_campaign_before_inference (test_pipeline.TestPipeline.test_unknown_campaign_before_inference) ... ok
+test_valid_auto_route (test_pipeline.TestPipeline.test_valid_auto_route) ... ok
+test_auto_base_still_advisory_only (test_policy_pipeline.TestPolicyPipeline.test_auto_base_still_advisory_only) ... ok
+test_failed_base_skips_retrieval (test_policy_pipeline.TestPolicyPipeline.test_failed_base_skips_retrieval) ... ok
+test_insufficient_policy_fails_closed (test_policy_pipeline.TestPolicyPipeline.test_insufficient_policy_fails_closed) ... ok
+test_invented_citation_rejected (test_policy_pipeline.TestPolicyPipeline.test_invented_citation_rejected) ... ok
+test_missing_required_policy (test_policy_pipeline.TestPolicyPipeline.test_missing_required_policy) ... ok
+test_required_policies_added (test_policy_pipeline.TestPolicyPipeline.test_required_policies_added) ... ok
+test_scope_mismatch (test_policy_pipeline.TestPolicyPipeline.test_scope_mismatch) ... ok
+test_stale_index_fails_closed (test_policy_pipeline.TestPolicyPipeline.test_stale_index_fails_closed) ... ok
+test_success (test_policy_pipeline.TestPolicyPipeline.test_success) ... ok
+test_unsupported_complaint_advice_query (test_policy_pipeline.TestPolicyPipeline.test_unsupported_complaint_advice_query) ... ok
+test_v3_matches_replay_configuration (test_policy_pipeline.TestPolicyPipeline.test_v3_matches_replay_configuration) ... ok
+test_v3_truncated_output_rejected (test_policy_pipeline.TestPolicyPipeline.test_v3_truncated_output_rejected) ... ok
+test_fixed_inputs (test_policy_replay.TestPolicyReplay.test_fixed_inputs) ... ok
+test_insufficient_preserved (test_policy_replay.TestPolicyReplay.test_insufficient_preserved) ... ok
+test_invalid_citation_rejected (test_policy_replay.TestPolicyReplay.test_invalid_citation_rejected) ... ok
+test_missing_policy_rejected (test_policy_replay.TestPolicyReplay.test_missing_policy_rejected) ... ok
+test_scope_rejected (test_policy_replay.TestPolicyReplay.test_scope_rejected) ... ok
+test_select_latest_v2 (test_policy_replay.TestPolicyReplay.test_select_latest_v2) ... ok
+test_select_skips_v3_artifact (test_policy_replay.TestPolicyReplay.test_select_skips_v3_artifact) ... ok
+test_truncation_rejected (test_policy_replay.TestPolicyReplay.test_truncation_rejected) ... ok
+test_valid_response (test_policy_replay.TestPolicyReplay.test_valid_response) ... ok
+test_cosine (test_rag.TestRag.test_cosine) ... ok
+test_empty_advice_rejected (test_rag.TestRag.test_empty_advice_rejected) ... ok
+test_index_and_staleness (test_rag.TestRag.test_index_and_staleness) ... ok
+test_insufficient (test_rag.TestRag.test_insufficient) ... ok
+test_invalid_vectors (test_rag.TestRag.test_invalid_vectors) ... ok
+test_retrieval (test_rag.TestRag.test_retrieval) ... ok
+test_unknown_citation (test_rag.TestRag.test_unknown_citation) ... ok
+test_valid_citation (test_rag.TestRag.test_valid_citation) ... ok
+test_causation_status_rejected (test_report_guard.TestReportGuard.test_causation_status_rejected) ... ok
+test_invalid_json_triggers_correction (test_report_guard.TestReportGuard.test_invalid_json_triggers_correction) ... ok
+test_invented_event_fails_closed (test_report_guard.TestReportGuard.test_invented_event_fails_closed) ... ok
+test_missing_evidence_never_calls_model (test_report_guard.TestReportGuard.test_missing_evidence_never_calls_model) ... ok
+test_missing_metric_rejected (test_report_guard.TestReportGuard.test_missing_metric_rejected) ... ok
+test_valid_first_attempt (test_report_guard.TestReportGuard.test_valid_first_attempt) ... ok
+test_wrong_number_triggers_correction (test_report_guard.TestReportGuard.test_wrong_number_triggers_correction) ... ok
+test_budget_fallback (test_resilient_policy.TestResilientPolicy.test_budget_fallback) ... ok
+test_changed_policy (test_resilient_policy.TestResilientPolicy.test_changed_policy) ... ok
+test_fabricated_citation_model_path (test_resilient_policy.TestResilientPolicy.test_fabricated_citation_model_path) ... ok
+test_failed_upstream (test_resilient_policy.TestResilientPolicy.test_failed_upstream) ... ok
+test_missing_policy (test_resilient_policy.TestResilientPolicy.test_missing_policy) ... ok
+test_no_applicable_rule (test_resilient_policy.TestResilientPolicy.test_no_applicable_rule) ... ok
+test_other_error_no_fallback (test_resilient_policy.TestResilientPolicy.test_other_error_no_fallback) ... ok
+test_preserve_model_success (test_resilient_policy.TestResilientPolicy.test_preserve_model_success) ... ok
+test_tampered_report (test_resilient_policy.TestResilientPolicy.test_tampered_report) ... ok
+test_tampered_review_evidence (test_resilient_policy.TestResilientPolicy.test_tampered_review_evidence) ... ok
+test_tracking_fallback (test_resilient_policy.TestResilientPolicy.test_tracking_fallback) ... ok
+test_unsupported_decline (test_resilient_policy.TestResilientPolicy.test_unsupported_decline) ... ok
+test_wrong_campaign (test_resilient_policy.TestResilientPolicy.test_wrong_campaign) ... ok
+
+----------------------------------------------------------------------
+Ran 79 tests in 0.079s
+
+OK

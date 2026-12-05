@@ -1,0 +1,97 @@
+{
+  "model": "qwen3.5:9b",
+  "original_route": "HUMAN_REVIEW",
+  "route": "HUMAN_REVIEW",
+  "validation_passed": true,
+  "reflection_used": true,
+  "attempts": [
+    {
+      "attempt": 1,
+      "raw_output": "{\"campaign_id\": \"C103\", \"percentage_changes\": {\"impressions\": -50.0, \"clicks\": -50.0, \"conversions\": -50.0, \"spend_usd\": -50.0}, \"baseline_kpis\": {\"ctr_percent\": 2.0, \"conversion_rate_percent\": 10.0, \"cpa_usd\": 10.0, \"cpc_usd\": 1.0}, \"current_kpis\": {\"ctr_percent\": 2.0, \"conversion_rate_percent\": 10.0, \"cpa_usd\": 15.0, \"cpc_usd\": 1.0}, \"event_ids\": [\"EVT003\"], \"causation_status\": \"unproven\", \"hypotheses\": [\"The recorded changes may explain the reported issue.\"], \"next_steps\": [\"Verify measurement periods before drawing causal conclusions.\"]}",
+      "errors": [
+        "current_kpis.cpa_usd: expected 10.0, got 15.0"
+      ]
+    },
+    {
+      "attempt": 2,
+      "raw_output": "{\n  \"campaign_id\": \"C103\",\n  \"percentage_changes\": {\n    \"impressions\": -50.0,\n    \"clicks\": -50.0,\n    \"conversions\": -50.0,\n    \"spend_usd\": -50.0\n  },\n  \"baseline_kpis\": {\n    \"ctr_percent\": 2.0,\n    \"conversion_rate_percent\": 10.0,\n    \"cpa_usd\": 10.0,\n    \"cpc_usd\": 1.0\n  },\n  \"current_kpis\": {\n    \"ctr_percent\": 2.0,\n    \"conversion_rate_percent\": 10.0,\n    \"cpa_usd\": 10.0,\n    \"cpc_usd\": 1.0\n  },\n  \"event_ids\": [\n    \"EVT003\"\n  ],\n  \"causation_status\": \"unproven\",\n  \"hypotheses\": [\n    \"The recorded changes may explain the reported issue.\"\n  ],\n  \"next_steps\": [\n    \"Verify measurement periods before drawing causal conclusions.\",\n    \"Perform read-only verification of tool results and ticket data.\",\n    \"Obtain human authorization before implementing any operational changes.\"\n  ]\n}",
+      "errors": []
+    }
+  ],
+  "evidence": {
+    "campaign_id": "C103",
+    "percentage_changes": {
+      "impressions": -50.0,
+      "clicks": -50.0,
+      "conversions": -50.0,
+      "spend_usd": -50.0
+    },
+    "baseline_kpis": {
+      "ctr_percent": 2.0,
+      "conversion_rate_percent": 10.0,
+      "cpa_usd": 10.0,
+      "cpc_usd": 1.0
+    },
+    "current_kpis": {
+      "ctr_percent": 2.0,
+      "conversion_rate_percent": 10.0,
+      "cpa_usd": 10.0,
+      "cpc_usd": 1.0
+    },
+    "event_ids": [
+      "EVT003"
+    ],
+    "recorded_changes": [
+      {
+        "event_id": "EVT003",
+        "campaign_id": "C103",
+        "event_time": "2026-12-02T10:00:00Z",
+        "change_type": "budget",
+        "description": "Daily campaign budget reduced by 50%."
+      }
+    ]
+  },
+  "report": {
+    "campaign_id": "C103",
+    "percentage_changes": {
+      "impressions": -50.0,
+      "clicks": -50.0,
+      "conversions": -50.0,
+      "spend_usd": -50.0
+    },
+    "baseline_kpis": {
+      "ctr_percent": 2.0,
+      "conversion_rate_percent": 10.0,
+      "cpa_usd": 10.0,
+      "cpc_usd": 1.0
+    },
+    "current_kpis": {
+      "ctr_percent": 2.0,
+      "conversion_rate_percent": 10.0,
+      "cpa_usd": 10.0,
+      "cpc_usd": 1.0
+    },
+    "event_ids": [
+      "EVT003"
+    ],
+    "causation_status": "unproven",
+    "hypotheses": [
+      "The recorded changes may explain the reported issue."
+    ],
+    "next_steps": [
+      "Verify measurement periods before drawing causal conclusions.",
+      "Perform read-only verification of tool results and ticket data.",
+      "Obtain human authorization before implementing any operational changes."
+    ]
+  },
+  "latency_seconds": 10.871,
+  "probe": {
+    "first_response_synthetic": true,
+    "expected_cpa": 10.0,
+    "injected_cpa": 15.0,
+    "error_detected": true,
+    "correction_passed": true,
+    "corrective_callback_calls": 1
+  },
+  "source_artifact": "investigation_1796398655872946700.json"
+}

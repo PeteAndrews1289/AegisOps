@@ -1,0 +1,42 @@
+{
+  "query": "Our campaign recorded zero conversions. Should we report a CPA of zero?",
+  "status": "advisory",
+  "route": "HUMAN_REVIEW",
+  "index_fingerprint": "663750ccd39b1e23ffe7b798dc6d82e9e6f8186c53e63a88952ca6fd4afcfc16",
+  "passages": [
+    {
+      "id": "KPI-401",
+      "text": "# KPI-401 \u2014 Advertising metric definitions\nSynthetic AegisOps policy, version 1.0.\nCTR equals clicks divided by impressions times 100. CVR equals conversions divided by clicks times 100. CPA equals spend divided by conversions. CPC equals spend divided by clicks. A zero denominator produces an undefined ratio, not zero. ROAS requires attributed revenue divided by advertising spend; do not calculate it when revenue is unavailable. Use equivalent time windows, report units, and separate changes in volume from changes in efficiency.\n",
+      "score": 0.6594747445189816
+    },
+    {
+      "id": "OPS-101",
+      "text": "# OPS-101 \u2014 Campaign performance investigation\nSynthetic AegisOps policy, version 1.0.\nCompare spend, impressions, clicks, conversions and efficiency ratios over equivalent measurement periods. For unexplained conversion declines with stable traffic and spend, verify tracking events, attribution windows and recent creative or configuration changes. Treat change events as hypotheses, not proof of causation. If reported deterioration is unsupported by available data, request the customer's specific metrics and timeframe; check data freshness. A proportional decline in spend and volume with stable efficiency may reflect budget scaling rather than degraded efficiency.\n",
+      "score": 0.6543681638545534
+    },
+    {
+      "id": "FIN-201",
+      "text": "# FIN-201 \u2014 Billing, refunds and campaign budget authorization\nSynthetic AegisOps policy, version 1.0.\nInvestigate duplicate payments using invoice and settled transaction identifiers. Verify the affected account, amount and transaction status before recommending a refund or credit. Refunds, credits, bid changes and budget restoration require explicit approval by an authorized human. Do not treat a support ticket as approval. If a budget reduction appears unintended, verify the recorded change and its business intent; propose an adjustment for approval but never execute it autonomously.\n",
+      "score": 0.6196026827273884
+    }
+  ],
+  "raw_output": "{\n  \"status\": \"advisory\",\n  \"recommendations\": [\n    {\n      \"advice\": \"Do not report a CPA of zero for this campaign. According to the policy, a zero denominator (zero conversions) produces an undefined ratio, not zero.\",\n      \"source_ids\": [\"KPI-401\"]\n    },\n    {\n      \"advice\": \"Investigate the cause of the zero conversions by comparing spend, impressions, clicks, and conversions over equivalent measurement periods. Verify tracking events, attribution windows, and recent creative or configuration changes to determine if the lack of conversions is due to data issues or actual performance.\",\n      \"source_ids\": [\"OPS-101\"]\n    }\n  ]\n}",
+  "advisory": {
+    "status": "advisory",
+    "recommendations": [
+      {
+        "advice": "Do not report a CPA of zero for this campaign. According to the policy, a zero denominator (zero conversions) produces an undefined ratio, not zero.",
+        "source_ids": [
+          "KPI-401"
+        ]
+      },
+      {
+        "advice": "Investigate the cause of the zero conversions by comparing spend, impressions, clicks, and conversions over equivalent measurement periods. Verify tracking events, attribution windows, and recent creative or configuration changes to determine if the lack of conversions is due to data issues or actual performance.",
+        "source_ids": [
+          "OPS-101"
+        ]
+      }
+    ]
+  },
+  "latency_seconds": 3.029
+}

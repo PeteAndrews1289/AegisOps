@@ -1,0 +1,14 @@
+{
+  "campaign_id": "C999",
+  "ticket": "Investigate declining conversions.",
+  "status": "failed",
+  "stage": "input_validation",
+  "route": "HUMAN_REVIEW",
+  "validation_passed": false,
+  "reflection_used": false,
+  "stage_seconds": {
+    "input_validation": 0.038
+  },
+  "error": "ValueError: Unknown campaign ID",
+  "latency_seconds": 0.038
+}

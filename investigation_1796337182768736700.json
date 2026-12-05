@@ -1,0 +1,70 @@
+{
+  "ticket": "Our campaign conversions have dropped significantly despite unchanged spending. Investigate the cause.",
+  "classification": {
+    "category": "performance",
+    "priority": "high",
+    "summary": "User reports a significant drop in campaign conversions with no change in spending, indicating a potential issue with advertising effectiveness or metrics.",
+    "recommended_action": "Analyze conversion tracking data, audience targeting settings, and creative performance to identify the cause of the decline. Escalate if the drop correlates with recent platform changes or policy updates.",
+    "requires_human_review": true
+  },
+  "route": "HUMAN_REVIEW",
+  "investigation": {
+    "campaign_id": "C101",
+    "report": "## Campaign Issue Investigation Report - C101\n\n### Verified Findings\n\n**Performance Metrics (Campaign C101):**\n- **Baseline Period:** 50,000 impressions, 1,000 clicks, 100 conversions, $1,000 spend\n- **Current Period:** 50,000 impressions, 1,000 clicks, 60 conversions, $1,000 spend\n- **Observed Changes:**\n  - Impressions: 0% change (unchanged)\n  - Clicks: 0% change (unchanged)\n  - Conversions: **-40% decrease**\n  - Spend: 0% change (unchanged)\n\n**Configuration Changes Recorded:**\n1. **EVT002** (Dec 1, 2026 14:30 UTC): New advertisement creative uploaded\n2. **EVT001** (Dec 2, 2026 09:15 UTC): Conversion tracking configuration updated\n\n### Analysis\n\nThe data confirms the reported issue: conversions dropped by 40% while impressions, clicks, and spending remained constant. This indicates a conversion rate decline rather than a traffic or budget issue.\n\n**Key Observation:** The conversion tracking configuration was updated on Dec 2nd (EVT001), which occurred after the creative upload. This timing is notable given the significant conversion drop.\n\n### Possible Explanations\n\n1. **Tracking Configuration Change Impact:** The conversion tracking update may have introduced a bug, changed attribution windows, or altered how conversions are counted/recorded.\n\n2. **Creative Change Effect:** The new creative uploaded on Dec 1st might have lower conversion performance, though this would typically affect click-through rates as well (which remained stable).\n\n3. **Tracking vs. Actual Conversions:** The tracking update could mean we're now measuring conversions differently - possibly missing some that previously counted.\n\n### Recommended Next Steps\n\n1. **Review the specific tracking configuration changes** made in EVT001 to understand what was modified\n2. **Compare conversion attribution windows** between baseline and current periods\n3. **Check for any server-side or pixel implementation issues** related to the tracking update\n4. **Analyze if the creative change correlates with user behavior patterns** that might affect conversions\n5. **Consider reverting the tracking configuration** if it appears to be causing measurement issues\n\n### Important Note\n\nThis analysis is based on read-only investigative permissions. No remediation actions have been performed or recommended beyond investigation steps. The correlation between the tracking update and conversion drop requires further technical investigation to establish causation.",
+    "tool_trace": [
+      {
+        "turn": 1,
+        "tool": "lookup_metrics",
+        "arguments": {},
+        "result": {
+          "campaign_id": "C101",
+          "baseline": {
+            "campaign_id": "C101",
+            "period": "baseline",
+            "impressions": 50000,
+            "clicks": 1000,
+            "conversions": 100,
+            "spend_usd": 1000.0
+          },
+          "current": {
+            "campaign_id": "C101",
+            "period": "current",
+            "impressions": 50000,
+            "clicks": 1000,
+            "conversions": 60,
+            "spend_usd": 1000.0
+          },
+          "percentage_changes": {
+            "impressions": 0.0,
+            "clicks": 0.0,
+            "conversions": -40.0,
+            "spend_usd": 0.0
+          }
+        }
+      },
+      {
+        "turn": 1,
+        "tool": "lookup_changes",
+        "arguments": {},
+        "result": [
+          {
+            "event_id": "EVT001",
+            "campaign_id": "C101",
+            "event_time": "2026-12-02T09:15:00Z",
+            "change_type": "tracking",
+            "description": "Conversion tracking configuration updated."
+          },
+          {
+            "event_id": "EVT002",
+            "campaign_id": "C101",
+            "event_time": "2026-12-01T14:30:00Z",
+            "change_type": "creative",
+            "description": "New advertisement creative uploaded."
+          }
+        ]
+      }
+    ],
+    "tool_calls": 2,
+    "latency_seconds": 9.036
+  }
+}

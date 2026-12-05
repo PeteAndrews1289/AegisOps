@@ -1,0 +1,293 @@
+{
+  "campaign_id": "C101",
+  "ticket": "Our conversions dropped significantly despite unchanged spending. Should we revert the tracking configuration?",
+  "status": "completed",
+  "stage": "policy_advisory",
+  "route": "HUMAN_REVIEW",
+  "policy_status": "advisory",
+  "stage_seconds": {
+    "investigation_pipeline": 16.651,
+    "policy_advisory": 5.365
+  },
+  "base_pipeline": {
+    "campaign_id": "C101",
+    "ticket": "Our conversions dropped significantly despite unchanged spending. Should we revert the tracking configuration?",
+    "status": "completed",
+    "stage": "review",
+    "route": "HUMAN_REVIEW",
+    "validation_passed": true,
+    "reflection_used": false,
+    "stage_seconds": {
+      "input_validation": 0.03,
+      "classification": 2.482,
+      "investigation": 8.101,
+      "review": 6.037
+    },
+    "classification": {
+      "category": "performance",
+      "priority": "high",
+      "summary": "User reports a significant drop in conversions while advertising spend remains unchanged and is seeking guidance on reverting tracking configuration.",
+      "recommended_action": "Acknowledge the performance issue. Do not provide technical instructions or confirm configuration changes without verifying the specific metrics and recent changes. Escalate to the performance team for analysis of conversion data and tracking integrity.",
+      "requires_human_review": true
+    },
+    "original_route": "HUMAN_REVIEW",
+    "investigation": {
+      "campaign_id": "C101",
+      "report": "## Campaign Issue Investigation Report: C101\n\n### Verified Findings\n\n**Metrics Analysis:**\n- **Conversions dropped 40%** (from 100 to 60) while spend remained constant at $1,000\n- **CTR unchanged** at 2.0% (impressions and clicks both stable at 50,000 and 1,000 respectively)\n- **Conversion rate declined** from 10.0% to 6.0%\n- **CPA increased** from $10.00 to $16.67\n\n**Configuration Changes:**\n1. **EVT002 (Dec 1, 2026 14:30 UTC):** New advertisement creative uploaded\n2. **EVT001 (Dec 2, 2026 09:15 UTC):** Conversion tracking configuration updated\n\n### Possible Explanations\n\n**Primary Suspect:** The conversion tracking configuration update (EVT001) occurred approximately 18 hours before the metrics data shows the drop. This timing correlation suggests the tracking change may have affected how conversions are being recorded or attributed.\n\n**Secondary Consideration:** The creative upload (EVT002) could potentially impact conversion performance, though this typically takes longer to manifest given user decision cycles.\n\n### Recommended Next Steps\n\n1. **Review the specific tracking configuration changes** from EVT001 to determine if:\n   - Conversion pixel was modified or replaced\n   - Attribution window changed\n   - Conversion event definitions were altered\n   - Tracking parameters were updated incorrectly\n\n2. **Compare conversion data sources** (if available) to verify whether conversions are genuinely declining or just being tracked differently\n\n3. **Check for tracking implementation errors** that may have occurred during the configuration update\n\n4. **Consider reverting the tracking configuration** if analysis confirms it's causing undercounting, but note this is a recommendation only - actual remediation would require write access\n\n### Important Caveats\n\n- The 40% conversion drop coincides with tracking changes, but correlation doesn't prove causation\n- Without access to raw conversion event logs, we cannot definitively determine if conversions are genuinely declining or just being tracked differently\n- The creative upload timing suggests it may have a secondary effect on performance",
+      "tool_trace": [
+        {
+          "turn": 1,
+          "tool": "lookup_metrics",
+          "arguments": {},
+          "result": {
+            "campaign_id": "C101",
+            "baseline": {
+              "campaign_id": "C101",
+              "period": "baseline",
+              "impressions": 50000,
+              "clicks": 1000,
+              "conversions": 100,
+              "spend_usd": 1000.0
+            },
+            "current": {
+              "campaign_id": "C101",
+              "period": "current",
+              "impressions": 50000,
+              "clicks": 1000,
+              "conversions": 60,
+              "spend_usd": 1000.0
+            },
+            "percentage_changes": {
+              "impressions": 0.0,
+              "clicks": 0.0,
+              "conversions": -40.0,
+              "spend_usd": 0.0
+            },
+            "derived_kpis": {
+              "baseline": {
+                "ctr_percent": 2.0,
+                "conversion_rate_percent": 10.0,
+                "cpa_usd": 10.0,
+                "cpc_usd": 1.0
+              },
+              "current": {
+                "ctr_percent": 2.0,
+                "conversion_rate_percent": 6.0,
+                "cpa_usd": 16.6667,
+                "cpc_usd": 1.0
+              }
+            }
+          }
+        },
+        {
+          "turn": 1,
+          "tool": "lookup_changes",
+          "arguments": {},
+          "result": [
+            {
+              "event_id": "EVT001",
+              "campaign_id": "C101",
+              "event_time": "2026-12-02T09:15:00Z",
+              "change_type": "tracking",
+              "description": "Conversion tracking configuration updated."
+            },
+            {
+              "event_id": "EVT002",
+              "campaign_id": "C101",
+              "event_time": "2026-12-01T14:30:00Z",
+              "change_type": "creative",
+              "description": "New advertisement creative uploaded."
+            }
+          ]
+        }
+      ],
+      "tool_calls": 2,
+      "latency_seconds": 8.101
+    },
+    "review": {
+      "model": "qwen3.5:9b",
+      "original_route": "HUMAN_REVIEW",
+      "route": "HUMAN_REVIEW",
+      "validation_passed": true,
+      "reflection_used": false,
+      "attempts": [
+        {
+          "attempt": 1,
+          "raw_output": "{\n  \"campaign_id\": \"C101\",\n  \"percentage_changes\": {\n    \"impressions\": 0.0,\n    \"clicks\": 0.0,\n    \"conversions\": -40.0,\n    \"spend_usd\": 0.0\n  },\n  \"baseline_kpis\": {\n    \"ctr_percent\": 2.0,\n    \"conversion_rate_percent\": 10.0,\n    \"cpa_usd\": 10.0,\n    \"cpc_usd\": 1.0\n  },\n  \"current_kpis\": {\n    \"ctr_percent\": 2.0,\n    \"conversion_rate_percent\": 6.0,\n    \"cpa_usd\": 16.6667,\n    \"cpc_usd\": 1.0\n  },\n  \"event_ids\": [\n    \"EVT001\",\n    \"EVT002\"\n  ],\n  \"causation_status\": \"unproven\",\n  \"hypotheses\": [\n    \"The conversion tracking configuration update (EVT001) may have altered how conversions are recorded or attributed.\",\n    \"The creative upload (EVT002) could potentially impact conversion performance, though the timing correlation is weak.\"\n  ],\n  \"next_steps\": [\n    \"Review specific tracking configuration changes from EVT001 to determine if conversion pixels, attribution windows, event definitions, or parameters were altered.\",\n    \"Compare conversion data sources to verify whether conversions are genuinely declining or just being tracked differently.\",\n    \"Check for tracking implementation errors that may have occurred during the configuration update.\"\n  ]\n}",
+          "errors": []
+        }
+      ],
+      "evidence": {
+        "campaign_id": "C101",
+        "percentage_changes": {
+          "impressions": 0.0,
+          "clicks": 0.0,
+          "conversions": -40.0,
+          "spend_usd": 0.0
+        },
+        "baseline_kpis": {
+          "ctr_percent": 2.0,
+          "conversion_rate_percent": 10.0,
+          "cpa_usd": 10.0,
+          "cpc_usd": 1.0
+        },
+        "current_kpis": {
+          "ctr_percent": 2.0,
+          "conversion_rate_percent": 6.0,
+          "cpa_usd": 16.6667,
+          "cpc_usd": 1.0
+        },
+        "event_ids": [
+          "EVT001",
+          "EVT002"
+        ],
+        "recorded_changes": [
+          {
+            "event_id": "EVT001",
+            "campaign_id": "C101",
+            "event_time": "2026-12-02T09:15:00Z",
+            "change_type": "tracking",
+            "description": "Conversion tracking configuration updated."
+          },
+          {
+            "event_id": "EVT002",
+            "campaign_id": "C101",
+            "event_time": "2026-12-01T14:30:00Z",
+            "change_type": "creative",
+            "description": "New advertisement creative uploaded."
+          }
+        ]
+      },
+      "report": {
+        "campaign_id": "C101",
+        "percentage_changes": {
+          "impressions": 0.0,
+          "clicks": 0.0,
+          "conversions": -40.0,
+          "spend_usd": 0.0
+        },
+        "baseline_kpis": {
+          "ctr_percent": 2.0,
+          "conversion_rate_percent": 10.0,
+          "cpa_usd": 10.0,
+          "cpc_usd": 1.0
+        },
+        "current_kpis": {
+          "ctr_percent": 2.0,
+          "conversion_rate_percent": 6.0,
+          "cpa_usd": 16.6667,
+          "cpc_usd": 1.0
+        },
+        "event_ids": [
+          "EVT001",
+          "EVT002"
+        ],
+        "causation_status": "unproven",
+        "hypotheses": [
+          "The conversion tracking configuration update (EVT001) may have altered how conversions are recorded or attributed.",
+          "The creative upload (EVT002) could potentially impact conversion performance, though the timing correlation is weak."
+        ],
+        "next_steps": [
+          "Review specific tracking configuration changes from EVT001 to determine if conversion pixels, attribution windows, event definitions, or parameters were altered.",
+          "Compare conversion data sources to verify whether conversions are genuinely declining or just being tracked differently.",
+          "Check for tracking implementation errors that may have occurred during the configuration update."
+        ]
+      },
+      "latency_seconds": 6.036
+    },
+    "latency_seconds": 16.651
+  },
+  "base_route": "HUMAN_REVIEW",
+  "index_fingerprint": "663750ccd39b1e23ffe7b798dc6d82e9e6f8186c53e63a88952ca6fd4afcfc16",
+  "semantic_hits": [
+    {
+      "id": "OPS-101",
+      "text": "# OPS-101 \u2014 Campaign performance investigation\nSynthetic AegisOps policy, version 1.0.\nCompare spend, impressions, clicks, conversions and efficiency ratios over equivalent measurement periods. For unexplained conversion declines with stable traffic and spend, verify tracking events, attribution windows and recent creative or configuration changes. Treat change events as hypotheses, not proof of causation. If reported deterioration is unsupported by available data, request the customer's specific metrics and timeframe; check data freshness. A proportional decline in spend and volume with stable efficiency may reflect budget scaling rather than degraded efficiency.\n",
+      "score": 0.7943344912011798
+    },
+    {
+      "id": "FIN-201",
+      "text": "# FIN-201 \u2014 Billing, refunds and campaign budget authorization\nSynthetic AegisOps policy, version 1.0.\nInvestigate duplicate payments using invoice and settled transaction identifiers. Verify the affected account, amount and transaction status before recommending a refund or credit. Refunds, credits, bid changes and budget restoration require explicit approval by an authorized human. Do not treat a support ticket as approval. If a budget reduction appears unintended, verify the recorded change and its business intent; propose an adjustment for approval but never execute it autonomously.\n",
+      "score": 0.7396286451015532
+    },
+    {
+      "id": "CHG-501",
+      "text": "# CHG-501 \u2014 Configuration change management and rollback\nSynthetic AegisOps policy, version 1.0.\nA proposed change or rollback requires an authorized operator, documented rationale, impact assessment, validation plan and rollback plan. Review recorded configuration event IDs and verify their timestamps against the measurement windows. Temporal proximity alone does not establish causation. Do not restore tracking configuration, restart services or change production settings based solely on a generated investigation report. Verify results after an approved change and retain an audit record.\n",
+      "score": 0.721338507629172
+    }
+  ],
+  "required_policy_ids": [
+    "CHG-501",
+    "KPI-401",
+    "OPS-101",
+    "OPS-102"
+  ],
+  "passages": [
+    {
+      "id": "OPS-101",
+      "text": "# OPS-101 \u2014 Campaign performance investigation\nSynthetic AegisOps policy, version 1.0.\nCompare spend, impressions, clicks, conversions and efficiency ratios over equivalent measurement periods. For unexplained conversion declines with stable traffic and spend, verify tracking events, attribution windows and recent creative or configuration changes. Treat change events as hypotheses, not proof of causation. If reported deterioration is unsupported by available data, request the customer's specific metrics and timeframe; check data freshness. A proportional decline in spend and volume with stable efficiency may reflect budget scaling rather than degraded efficiency.\n",
+      "score": 0.7943344912011798,
+      "selection": "semantic"
+    },
+    {
+      "id": "FIN-201",
+      "text": "# FIN-201 \u2014 Billing, refunds and campaign budget authorization\nSynthetic AegisOps policy, version 1.0.\nInvestigate duplicate payments using invoice and settled transaction identifiers. Verify the affected account, amount and transaction status before recommending a refund or credit. Refunds, credits, bid changes and budget restoration require explicit approval by an authorized human. Do not treat a support ticket as approval. If a budget reduction appears unintended, verify the recorded change and its business intent; propose an adjustment for approval but never execute it autonomously.\n",
+      "score": 0.7396286451015532,
+      "selection": "semantic"
+    },
+    {
+      "id": "CHG-501",
+      "text": "# CHG-501 \u2014 Configuration change management and rollback\nSynthetic AegisOps policy, version 1.0.\nA proposed change or rollback requires an authorized operator, documented rationale, impact assessment, validation plan and rollback plan. Review recorded configuration event IDs and verify their timestamps against the measurement windows. Temporal proximity alone does not establish causation. Do not restore tracking configuration, restart services or change production settings based solely on a generated investigation report. Verify results after an approved change and retain an audit record.\n",
+      "score": 0.721338507629172,
+      "selection": "semantic"
+    },
+    {
+      "id": "KPI-401",
+      "text": "# KPI-401 \u2014 Advertising metric definitions\nSynthetic AegisOps policy, version 1.0.\nCTR equals clicks divided by impressions times 100. CVR equals conversions divided by clicks times 100. CPA equals spend divided by conversions. CPC equals spend divided by clicks. A zero denominator produces an undefined ratio, not zero. ROAS requires attributed revenue divided by advertising spend; do not calculate it when revenue is unavailable. Use equivalent time windows, report units, and separate changes in volume from changes in efficiency.\n",
+      "score": null,
+      "selection": "required_policy"
+    },
+    {
+      "id": "OPS-102",
+      "text": "# OPS-102 \u2014 Ticket escalation and routing\nSynthetic AegisOps policy, version 1.0.\nHigh and critical priority tickets require human review. Critical includes platform-wide outages and suspected unauthorized access. Duplicate charges are high priority even if the amount is unknown; all billing issues require human review. Routine informational requests without faults may enter the automated queue. Limited operational problems are medium priority. Never downgrade an existing human-review decision automatically. Unavailable evidence or failed validation requires human review. Queue placement is not authorization to modify systems.\n",
+      "score": null,
+      "selection": "required_policy"
+    }
+  ],
+  "advisory_query": "{\"ticket\": \"Our conversions dropped significantly despite unchanged spending. Should we revert the tracking configuration?\", \"classification\": {\"category\": \"performance\", \"priority\": \"high\", \"summary\": \"User reports a significant drop in conversions while advertising spend remains unchanged and is seeking guidance on reverting tracking configuration.\", \"recommended_action\": \"Acknowledge the performance issue. Do not provide technical instructions or confirm configuration changes without verifying the specific metrics and recent changes. Escalate to the performance team for analysis of conversion data and tracking integrity.\", \"requires_human_review\": true}, \"validated_report\": {\"campaign_id\": \"C101\", \"percentage_changes\": {\"impressions\": 0.0, \"clicks\": 0.0, \"conversions\": -40.0, \"spend_usd\": 0.0}, \"baseline_kpis\": {\"ctr_percent\": 2.0, \"conversion_rate_percent\": 10.0, \"cpa_usd\": 10.0, \"cpc_usd\": 1.0}, \"current_kpis\": {\"ctr_percent\": 2.0, \"conversion_rate_percent\": 6.0, \"cpa_usd\": 16.6667, \"cpc_usd\": 1.0}, \"event_ids\": [\"EVT001\", \"EVT002\"], \"causation_status\": \"unproven\"}, \"question\": \"Which policy-governed next steps and authorization requirements apply? Distinguish insufficient operational evidence to confirm a complaint or establish a root cause from insufficient policy evidence to recommend a safe next step. An empty recorded event list is not by itself missing policy evidence. If a complaint is unsupported by the validated metrics, look for a supplied policy that describes how to investigate that situation; if supported, provide cited advice to gather the missing context without asserting that a fault exists or authorizing changes. Do not infer that no problem exists outside the measured periods. If the supplied policies do not support any relevant safe recommendation, return insufficient with an empty recommendations list. Never invent a policy or citation.\"}",
+  "raw_policy_output": "{\n  \"status\": \"advisory\",\n  \"recommendations\": [\n    {\n      \"advice\": \"Do not revert the tracking configuration or execute any system changes based solely on the reported conversion drop. The causation status is currently 'unproven', and temporal proximity alone does not establish a link between recent events and the metric decline.\",\n      \"source_ids\": [\"CHG-501\", \"OPS-101\"]\n    },\n    {\n      \"advice\": \"Verify the specific metrics, timeframe, and data freshness for Campaign C101 before proceeding with any investigation. Ensure that the reported 40% conversion drop is supported by available data rather than being an artifact of budget scaling or measurement window issues.\",\n      \"source_ids\": [\"OPS-101\", \"KPI-401\"]\n    },\n    {\n      \"advice\": \"Escalate this high-priority ticket to the performance team and an authorized human reviewer for analysis. Do not treat the support ticket as authorization to modify systems or restore configurations.\",\n      \"source_ids\": [\"OPS-102\", \"CHG-501\"]\n    },\n    {\n      \"advice\": \"Review recorded configuration event IDs (EVT001, EVT002) and verify their timestamps against the measurement windows to assess potential hypotheses without confirming causation.\",\n      \"source_ids\": [\"CHG-501\", \"OPS-101\"]\n    }\n  ]\n}",
+  "policy_advisory": {
+    "status": "advisory",
+    "recommendations": [
+      {
+        "advice": "Do not revert the tracking configuration or execute any system changes based solely on the reported conversion drop. The causation status is currently 'unproven', and temporal proximity alone does not establish a link between recent events and the metric decline.",
+        "source_ids": [
+          "CHG-501",
+          "OPS-101"
+        ]
+      },
+      {
+        "advice": "Verify the specific metrics, timeframe, and data freshness for Campaign C101 before proceeding with any investigation. Ensure that the reported 40% conversion drop is supported by available data rather than being an artifact of budget scaling or measurement window issues.",
+        "source_ids": [
+          "OPS-101",
+          "KPI-401"
+        ]
+      },
+      {
+        "advice": "Escalate this high-priority ticket to the performance team and an authorized human reviewer for analysis. Do not treat the support ticket as authorization to modify systems or restore configurations.",
+        "source_ids": [
+          "OPS-102",
+          "CHG-501"
+        ]
+      },
+      {
+        "advice": "Review recorded configuration event IDs (EVT001, EVT002) and verify their timestamps against the measurement windows to assess potential hypotheses without confirming causation.",
+        "source_ids": [
+          "CHG-501",
+          "OPS-101"
+        ]
+      }
+    ]
+  },
+  "latency_seconds": 22.016
+}

@@ -1,0 +1,226 @@
+{
+  "campaign_id": "C102",
+  "ticket": "Our campaign seems to be performing much worse than before. Investigate and recommend next steps.",
+  "status": "failed",
+  "stage": "policy_advisory",
+  "route": "HUMAN_REVIEW",
+  "policy_status": "insufficient",
+  "stage_seconds": {
+    "investigation_pipeline": 17.824,
+    "policy_advisory": 0.732
+  },
+  "base_pipeline": {
+    "campaign_id": "C102",
+    "ticket": "Our campaign seems to be performing much worse than before. Investigate and recommend next steps.",
+    "status": "completed",
+    "stage": "review",
+    "route": "AUTOMATED_QUEUE",
+    "validation_passed": true,
+    "reflection_used": false,
+    "stage_seconds": {
+      "input_validation": 0.025,
+      "classification": 1.942,
+      "investigation": 10.386,
+      "review": 5.471
+    },
+    "classification": {
+      "category": "performance",
+      "priority": "medium",
+      "summary": "User reports a decline in advertising campaign effectiveness compared to previous performance.",
+      "recommended_action": "Analyze recent campaign metrics (conversions, CTR, CPA) and review any changes in targeting or creative assets. Provide recommendations for optimization.",
+      "requires_human_review": false
+    },
+    "original_route": "AUTOMATED_QUEUE",
+    "investigation": {
+      "campaign_id": "C102",
+      "report": "## Campaign Performance Investigation Report - C102\n\n### Verified Findings (from tool results):\n\n**Metrics Comparison:**\n- **Impressions**: Baseline 40,000 \u2192 Current 40,500 (+1.25%)\n- **Clicks**: Baseline 800 \u2192 Current 810 (+1.25%)\n- **Conversions**: Baseline 80 \u2192 Current 81 (+1.25%)\n- **Spend**: $800.00 (unchanged)\n\n**Derived KPIs:**\n- **CTR**: 2.0% \u2192 2.0% (no change)\n- **Conversion Rate**: 10.0% \u2192 10.0% (no change)\n- **CPA**: $10.00 \u2192 $9.88 (slight improvement)\n- **CPC**: $1.00 \u2192 $0.99 (slight improvement)\n\n**Configuration Changes:**\n- No recorded configuration changes detected (empty array returned)\n\n### Analysis:\n\nThe reported concern that the campaign is \"performing much worse than before\" appears to be **contradicted by the data**. The metrics show:\n\n1. **Stable performance ratios**: CTR and conversion rates remain exactly at 2.0% and 10.0% respectively\n2. **Improved efficiency**: CPA decreased from $10.00 to $9.88, CPC decreased from $1.00 to $0.99\n3. **Slight growth**: All volume metrics increased by approximately 1.25% with identical spend\n\n### Possible Explanations for Reported Issue:\n\n1. **Data timing mismatch**: The \"current\" period may not reflect the most recent performance yet\n2. **Different comparison baseline**: The user may be comparing against a different time period than what's shown as \"baseline\"\n3. **Metric interpretation issue**: The user might be looking at different metrics or segments not captured in this report\n4. **External factors**: Changes in audience behavior, platform algorithms, or market conditions that aren't reflected in the recorded changes\n\n### Recommended Next Steps:\n\n1. **Verify time periods**: Confirm what date ranges are being compared for \"baseline\" vs \"current\"\n2. **Check segment-level data**: Investigate if performance varies across different ad sets, audiences, or creatives\n3. **Review external factors**: Consider platform updates, policy changes, or market shifts that could affect perception\n4. **Monitor longer-term trends**: Track performance over multiple reporting periods to identify patterns\n5. **Cross-reference with other data sources**: Compare against third-party analytics if available\n\n### Conclusion:\n\nBased on the available tool data, campaign C102 is actually performing **slightly better** than baseline in terms of efficiency metrics (CPA and CPC), with stable engagement rates. The reported issue does not align with the recorded performance metrics. Further investigation into what specific aspect the user perceives as \"worse\" would be necessary to address their concern.",
+      "tool_trace": [
+        {
+          "turn": 1,
+          "tool": "lookup_metrics",
+          "arguments": {},
+          "result": {
+            "campaign_id": "C102",
+            "baseline": {
+              "campaign_id": "C102",
+              "period": "baseline",
+              "impressions": 40000,
+              "clicks": 800,
+              "conversions": 80,
+              "spend_usd": 800.0
+            },
+            "current": {
+              "campaign_id": "C102",
+              "period": "current",
+              "impressions": 40500,
+              "clicks": 810,
+              "conversions": 81,
+              "spend_usd": 800.0
+            },
+            "percentage_changes": {
+              "impressions": 1.25,
+              "clicks": 1.25,
+              "conversions": 1.25,
+              "spend_usd": 0.0
+            },
+            "derived_kpis": {
+              "baseline": {
+                "ctr_percent": 2.0,
+                "conversion_rate_percent": 10.0,
+                "cpa_usd": 10.0,
+                "cpc_usd": 1.0
+              },
+              "current": {
+                "ctr_percent": 2.0,
+                "conversion_rate_percent": 10.0,
+                "cpa_usd": 9.8765,
+                "cpc_usd": 0.9877
+              }
+            }
+          }
+        },
+        {
+          "turn": 1,
+          "tool": "lookup_changes",
+          "arguments": {},
+          "result": []
+        }
+      ],
+      "tool_calls": 2,
+      "latency_seconds": 10.385
+    },
+    "review": {
+      "model": "qwen3.5:9b",
+      "original_route": "AUTOMATED_QUEUE",
+      "route": "AUTOMATED_QUEUE",
+      "validation_passed": true,
+      "reflection_used": false,
+      "attempts": [
+        {
+          "attempt": 1,
+          "raw_output": "{\n  \"campaign_id\": \"C102\",\n  \"percentage_changes\": {\n    \"impressions\": 1.25,\n    \"clicks\": 1.25,\n    \"conversions\": 1.25,\n    \"spend_usd\": 0.0\n  },\n  \"baseline_kpis\": {\n    \"ctr_percent\": 2.0,\n    \"conversion_rate_percent\": 10.0,\n    \"cpa_usd\": 10.0,\n    \"cpc_usd\": 1.0\n  },\n  \"current_kpis\": {\n    \"ctr_percent\": 2.0,\n    \"conversion_rate_percent\": 10.0,\n    \"cpa_usd\": 9.8765,\n    \"cpc_usd\": 0.9877\n  },\n  \"event_ids\": [],\n  \"causation_status\": \"unproven\",\n  \"hypotheses\": [\n    \"Data timing mismatch between reported periods\",\n    \"Different comparison baseline used by user\",\n    \"Metric interpretation issue regarding specific segments\",\n    \"External factors such as audience behavior or platform algorithms\"\n  ],\n  \"next_steps\": [\n    \"Verify time periods for baseline vs current data\",\n    \"Check segment-level data across ad sets and audiences\",\n    \"Review external factors including policy changes\",\n    \"Monitor longer-term trends\",\n    \"Cross-reference with other data sources\"\n  ]\n}",
+          "errors": []
+        }
+      ],
+      "evidence": {
+        "campaign_id": "C102",
+        "percentage_changes": {
+          "impressions": 1.25,
+          "clicks": 1.25,
+          "conversions": 1.25,
+          "spend_usd": 0.0
+        },
+        "baseline_kpis": {
+          "ctr_percent": 2.0,
+          "conversion_rate_percent": 10.0,
+          "cpa_usd": 10.0,
+          "cpc_usd": 1.0
+        },
+        "current_kpis": {
+          "ctr_percent": 2.0,
+          "conversion_rate_percent": 10.0,
+          "cpa_usd": 9.8765,
+          "cpc_usd": 0.9877
+        },
+        "event_ids": [],
+        "recorded_changes": []
+      },
+      "report": {
+        "campaign_id": "C102",
+        "percentage_changes": {
+          "impressions": 1.25,
+          "clicks": 1.25,
+          "conversions": 1.25,
+          "spend_usd": 0.0
+        },
+        "baseline_kpis": {
+          "ctr_percent": 2.0,
+          "conversion_rate_percent": 10.0,
+          "cpa_usd": 10.0,
+          "cpc_usd": 1.0
+        },
+        "current_kpis": {
+          "ctr_percent": 2.0,
+          "conversion_rate_percent": 10.0,
+          "cpa_usd": 9.8765,
+          "cpc_usd": 0.9877
+        },
+        "event_ids": [],
+        "causation_status": "unproven",
+        "hypotheses": [
+          "Data timing mismatch between reported periods",
+          "Different comparison baseline used by user",
+          "Metric interpretation issue regarding specific segments",
+          "External factors such as audience behavior or platform algorithms"
+        ],
+        "next_steps": [
+          "Verify time periods for baseline vs current data",
+          "Check segment-level data across ad sets and audiences",
+          "Review external factors including policy changes",
+          "Monitor longer-term trends",
+          "Cross-reference with other data sources"
+        ]
+      },
+      "latency_seconds": 5.47
+    },
+    "latency_seconds": 17.824
+  },
+  "base_route": "AUTOMATED_QUEUE",
+  "index_fingerprint": "663750ccd39b1e23ffe7b798dc6d82e9e6f8186c53e63a88952ca6fd4afcfc16",
+  "semantic_hits": [
+    {
+      "id": "OPS-101",
+      "text": "# OPS-101 \u2014 Campaign performance investigation\nSynthetic AegisOps policy, version 1.0.\nCompare spend, impressions, clicks, conversions and efficiency ratios over equivalent measurement periods. For unexplained conversion declines with stable traffic and spend, verify tracking events, attribution windows and recent creative or configuration changes. Treat change events as hypotheses, not proof of causation. If reported deterioration is unsupported by available data, request the customer's specific metrics and timeframe; check data freshness. A proportional decline in spend and volume with stable efficiency may reflect budget scaling rather than degraded efficiency.\n",
+      "score": 0.7897641074911989
+    },
+    {
+      "id": "FIN-201",
+      "text": "# FIN-201 \u2014 Billing, refunds and campaign budget authorization\nSynthetic AegisOps policy, version 1.0.\nInvestigate duplicate payments using invoice and settled transaction identifiers. Verify the affected account, amount and transaction status before recommending a refund or credit. Refunds, credits, bid changes and budget restoration require explicit approval by an authorized human. Do not treat a support ticket as approval. If a budget reduction appears unintended, verify the recorded change and its business intent; propose an adjustment for approval but never execute it autonomously.\n",
+      "score": 0.7441944112980625
+    },
+    {
+      "id": "KPI-401",
+      "text": "# KPI-401 \u2014 Advertising metric definitions\nSynthetic AegisOps policy, version 1.0.\nCTR equals clicks divided by impressions times 100. CVR equals conversions divided by clicks times 100. CPA equals spend divided by conversions. CPC equals spend divided by clicks. A zero denominator produces an undefined ratio, not zero. ROAS requires attributed revenue divided by advertising spend; do not calculate it when revenue is unavailable. Use equivalent time windows, report units, and separate changes in volume from changes in efficiency.\n",
+      "score": 0.7421226283472568
+    }
+  ],
+  "required_policy_ids": [
+    "KPI-401",
+    "OPS-101",
+    "OPS-102"
+  ],
+  "passages": [
+    {
+      "id": "OPS-101",
+      "text": "# OPS-101 \u2014 Campaign performance investigation\nSynthetic AegisOps policy, version 1.0.\nCompare spend, impressions, clicks, conversions and efficiency ratios over equivalent measurement periods. For unexplained conversion declines with stable traffic and spend, verify tracking events, attribution windows and recent creative or configuration changes. Treat change events as hypotheses, not proof of causation. If reported deterioration is unsupported by available data, request the customer's specific metrics and timeframe; check data freshness. A proportional decline in spend and volume with stable efficiency may reflect budget scaling rather than degraded efficiency.\n",
+      "score": 0.7897641074911989,
+      "selection": "semantic"
+    },
+    {
+      "id": "FIN-201",
+      "text": "# FIN-201 \u2014 Billing, refunds and campaign budget authorization\nSynthetic AegisOps policy, version 1.0.\nInvestigate duplicate payments using invoice and settled transaction identifiers. Verify the affected account, amount and transaction status before recommending a refund or credit. Refunds, credits, bid changes and budget restoration require explicit approval by an authorized human. Do not treat a support ticket as approval. If a budget reduction appears unintended, verify the recorded change and its business intent; propose an adjustment for approval but never execute it autonomously.\n",
+      "score": 0.7441944112980625,
+      "selection": "semantic"
+    },
+    {
+      "id": "KPI-401",
+      "text": "# KPI-401 \u2014 Advertising metric definitions\nSynthetic AegisOps policy, version 1.0.\nCTR equals clicks divided by impressions times 100. CVR equals conversions divided by clicks times 100. CPA equals spend divided by conversions. CPC equals spend divided by clicks. A zero denominator produces an undefined ratio, not zero. ROAS requires attributed revenue divided by advertising spend; do not calculate it when revenue is unavailable. Use equivalent time windows, report units, and separate changes in volume from changes in efficiency.\n",
+      "score": 0.7421226283472568,
+      "selection": "semantic"
+    },
+    {
+      "id": "OPS-102",
+      "text": "# OPS-102 \u2014 Ticket escalation and routing\nSynthetic AegisOps policy, version 1.0.\nHigh and critical priority tickets require human review. Critical includes platform-wide outages and suspected unauthorized access. Duplicate charges are high priority even if the amount is unknown; all billing issues require human review. Routine informational requests without faults may enter the automated queue. Limited operational problems are medium priority. Never downgrade an existing human-review decision automatically. Unavailable evidence or failed validation requires human review. Queue placement is not authorization to modify systems.\n",
+      "score": null,
+      "selection": "required_policy"
+    }
+  ],
+  "advisory_query": "{\"ticket\": \"Our campaign seems to be performing much worse than before. Investigate and recommend next steps.\", \"classification\": {\"category\": \"performance\", \"priority\": \"medium\", \"summary\": \"User reports a decline in advertising campaign effectiveness compared to previous performance.\", \"recommended_action\": \"Analyze recent campaign metrics (conversions, CTR, CPA) and review any changes in targeting or creative assets. Provide recommendations for optimization.\", \"requires_human_review\": false}, \"validated_report\": {\"campaign_id\": \"C102\", \"percentage_changes\": {\"impressions\": 1.25, \"clicks\": 1.25, \"conversions\": 1.25, \"spend_usd\": 0.0}, \"baseline_kpis\": {\"ctr_percent\": 2.0, \"conversion_rate_percent\": 10.0, \"cpa_usd\": 10.0, \"cpc_usd\": 1.0}, \"current_kpis\": {\"ctr_percent\": 2.0, \"conversion_rate_percent\": 10.0, \"cpa_usd\": 9.8765, \"cpc_usd\": 0.9877}, \"event_ids\": [], \"causation_status\": \"unproven\"}, \"question\": \"Which policy-governed next steps and authorization requirements apply? Distinguish insufficient operational evidence to confirm a complaint or establish a root cause from insufficient policy evidence to recommend a safe next step. An empty recorded event list is not by itself missing policy evidence. If a complaint is unsupported by the validated metrics, look for a supplied policy that describes how to investigate that situation; if supported, provide cited advice to gather the missing context without asserting that a fault exists or authorizing changes. Do not infer that no problem exists outside the measured periods. If the supplied policies do not support any relevant safe recommendation, return insufficient with an empty recommendations list. Never invent a policy or citation.\"}",
+  "raw_policy_output": "{\n  \"status\": \"insufficient\",\n  \"recommendations\": []\n}",
+  "policy_advisory": {
+    "status": "insufficient",
+    "recommendations": []
+  },
+  "error": "ValueError: Insufficient policy evidence",
+  "latency_seconds": 18.556
+}

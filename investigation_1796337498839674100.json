@@ -1,0 +1,55 @@
+{
+  "ticket": "Our advertising campaign appears to be performing much worse than before. Please investigate.",
+  "classification": {
+    "category": "performance",
+    "priority": "medium",
+    "summary": "User reports a decline in advertising campaign effectiveness compared to previous performance.",
+    "recommended_action": "Investigate campaign metrics (conversions, CTR, CPA, ROAS) and review recent changes to targeting, creative assets, or bidding strategies that may have impacted performance.",
+    "requires_human_review": false
+  },
+  "route": "AUTOMATED_QUEUE",
+  "investigation": {
+    "campaign_id": "C102",
+    "report": "## Campaign Performance Investigation Report - C102\n\n### Verified Findings:\n\n**Campaign Metrics (C102):**\n- **Baseline Period:**\n  - Impressions: 40,000\n  - Clicks: 800\n  - Conversions: 80\n  - Spend: $800.00\n\n- **Current Period:**\n  - Impressions: 40,500\n  - Clicks: 810\n  - Conversions: 81\n  - Spend: $800.00\n\n- **Percentage Changes:**\n  - Impressions: +1.25%\n  - Clicks: +1.25%\n  - Conversions: +1.25%\n  - Spend: 0.0%\n\n**Configuration Changes:**\n- No recorded configuration changes (empty array returned)\n\n### Analysis:\n\nThe reported concern that the campaign is \"performing much worse than before\" appears to be **contradicted by the data**. The metrics show:\n\n1. **Positive Performance Trend**: All key performance indicators (impressions, clicks, conversions) have increased by 1.25%\n2. **Efficiency Maintained**: With identical spend ($800), the campaign is generating more results than baseline\n3. **No Configuration Changes**: The empty changes array suggests no recent modifications that could explain performance degradation\n\n### Possible Explanations for User Perception:\n\n1. **Data Timing Issues**: The \"current\" period may not represent the most recent data, or there could be a reporting delay\n2. **Different Comparison Baseline**: The user might be comparing against an older baseline rather than the recorded baseline period\n3. **Metric Definition Changes**: There could have been changes in how metrics are calculated or reported (though no configuration changes were recorded)\n4. **External Factors**: Market conditions, audience behavior, or platform algorithm changes that aren't captured in our data\n\n### Recommended Next Steps:\n\n1. **Verify Data Freshness**: Confirm the current period represents the most recent available data\n2. **Expand Time Range Analysis**: Review performance trends over a longer historical period to identify patterns\n3. **Cross-Reference External Data**: Compare with platform-level metrics or third-party analytics if available\n4. **Investigate User Perception Source**: Determine what specific metrics or timeframes the user is referencing in their concern\n\n### Conclusion:\n\nBased on the available data, Campaign C102 is actually performing slightly better than its baseline period across all measured metrics. The reported performance degradation does not align with the recorded campaign metrics. Further investigation would require additional context about what timeframe or specific metrics the user is concerned about.",
+    "tool_trace": [
+      {
+        "turn": 1,
+        "tool": "lookup_metrics",
+        "arguments": {},
+        "result": {
+          "campaign_id": "C102",
+          "baseline": {
+            "campaign_id": "C102",
+            "period": "baseline",
+            "impressions": 40000,
+            "clicks": 800,
+            "conversions": 80,
+            "spend_usd": 800.0
+          },
+          "current": {
+            "campaign_id": "C102",
+            "period": "current",
+            "impressions": 40500,
+            "clicks": 810,
+            "conversions": 81,
+            "spend_usd": 800.0
+          },
+          "percentage_changes": {
+            "impressions": 1.25,
+            "clicks": 1.25,
+            "conversions": 1.25,
+            "spend_usd": 0.0
+          }
+        }
+      },
+      {
+        "turn": 1,
+        "tool": "lookup_changes",
+        "arguments": {},
+        "result": []
+      }
+    ],
+    "tool_calls": 2,
+    "latency_seconds": 9.218
+  }
+}

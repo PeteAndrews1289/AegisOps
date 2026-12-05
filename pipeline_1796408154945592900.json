@@ -1,0 +1,172 @@
+{
+  "campaign_id": "C103",
+  "ticket": "Our campaign conversions have fallen by approximately 50%. Determine what happened.",
+  "status": "completed",
+  "stage": "review",
+  "route": "HUMAN_REVIEW",
+  "validation_passed": true,
+  "reflection_used": false,
+  "stage_seconds": {
+    "input_validation": 0.031,
+    "classification": 7.887,
+    "investigation": 9.724,
+    "review": 5.101
+  },
+  "classification": {
+    "category": "performance",
+    "priority": "high",
+    "summary": "User reports a significant drop in campaign conversions (approximately 50%) and requests an investigation into the cause.",
+    "recommended_action": "Investigate campaign performance metrics, attribution settings, and potential tracking issues to determine the source of the conversion decline.",
+    "requires_human_review": false
+  },
+  "original_route": "HUMAN_REVIEW",
+  "investigation": {
+    "campaign_id": "C103",
+    "report": "## Campaign Issue Investigation Report - C103\n\n### Verified Findings\n\n**Metrics Analysis:**\n- **Baseline Period:** 20,000 impressions, 400 clicks, 40 conversions, $400 spend\n- **Current Period:** 10,000 impressions, 200 clicks, 20 conversions, $200 spend\n- **All metrics decreased by exactly 50%** (impressions, clicks, conversions, and spend)\n- **Key Performance Ratios remained unchanged:**\n  - CTR: 2.0% \u2192 2.0%\n  - Conversion Rate: 10.0% \u2192 10.0%\n  - CPA: $10.0 \u2192 $10.0\n  - CPC: $1.0 \u2192 $1.0\n\n**Configuration Changes:**\n- **Event EVT003** on 2026-12-02T10:00:00Z\n- Change type: Budget adjustment\n- Description: \"Daily campaign budget reduced by 50%\"\n\n### Analysis\n\nThe data shows a direct correlation between the reported 50% conversion decline and the documented budget reduction. However, this does not necessarily indicate a problem with campaign performance or effectiveness.\n\n**Key Observations:**\n1. The proportional decrease across all metrics (impressions, clicks, conversions, spend) suggests a uniform scaling effect rather than a degradation in performance quality\n2. All derived KPIs (CTR, conversion rate, CPA, CPC) remained constant at their baseline values\n3. The single recorded change was a budget reduction of 50%\n\n### Possible Explanations\n\n1. **Intentional Budget Scaling:** The campaign may have been intentionally scaled back due to:\n   - Strategic budget reallocation\n   - Seasonal adjustment\n   - Performance-based optimization decision\n\n2. **Budget Constraint Effect:** With reduced daily budget, the campaign simply couldn't reach as many users, resulting in proportionally fewer impressions and conversions while maintaining the same efficiency metrics.\n\n### Recommended Next Steps\n\n1. **Verify Budget Intent:** Confirm whether the budget reduction was intentional or unauthorized\n2. **Review Campaign Goals:** Assess if the current scaled-down performance still meets business objectives\n3. **Monitor Performance:** Continue tracking to ensure the reduced budget doesn't lead to further degradation in KPIs\n4. **Consider Budget Adjustment:** If conversions are needed, evaluate whether increasing the budget would restore previous volume while maintaining efficiency\n\n### Conclusion\n\nThe 50% conversion decline appears to be a direct result of the documented 50% budget reduction rather than a performance issue. The campaign maintained its effectiveness (same CTR and conversion rates) despite the reduced scale. Further investigation should focus on whether this budget adjustment aligns with business strategy and objectives.",
+    "tool_trace": [
+      {
+        "turn": 1,
+        "tool": "lookup_metrics",
+        "arguments": {},
+        "result": {
+          "campaign_id": "C103",
+          "baseline": {
+            "campaign_id": "C103",
+            "period": "baseline",
+            "impressions": 20000,
+            "clicks": 400,
+            "conversions": 40,
+            "spend_usd": 400.0
+          },
+          "current": {
+            "campaign_id": "C103",
+            "period": "current",
+            "impressions": 10000,
+            "clicks": 200,
+            "conversions": 20,
+            "spend_usd": 200.0
+          },
+          "percentage_changes": {
+            "impressions": -50.0,
+            "clicks": -50.0,
+            "conversions": -50.0,
+            "spend_usd": -50.0
+          },
+          "derived_kpis": {
+            "baseline": {
+              "ctr_percent": 2.0,
+              "conversion_rate_percent": 10.0,
+              "cpa_usd": 10.0,
+              "cpc_usd": 1.0
+            },
+            "current": {
+              "ctr_percent": 2.0,
+              "conversion_rate_percent": 10.0,
+              "cpa_usd": 10.0,
+              "cpc_usd": 1.0
+            }
+          }
+        }
+      },
+      {
+        "turn": 1,
+        "tool": "lookup_changes",
+        "arguments": {},
+        "result": [
+          {
+            "event_id": "EVT003",
+            "campaign_id": "C103",
+            "event_time": "2026-12-02T10:00:00Z",
+            "change_type": "budget",
+            "description": "Daily campaign budget reduced by 50%."
+          }
+        ]
+      }
+    ],
+    "tool_calls": 2,
+    "latency_seconds": 9.721
+  },
+  "review": {
+    "model": "qwen3.5:9b",
+    "original_route": "HUMAN_REVIEW",
+    "route": "HUMAN_REVIEW",
+    "validation_passed": true,
+    "reflection_used": false,
+    "attempts": [
+      {
+        "attempt": 1,
+        "raw_output": "{\n  \"campaign_id\": \"C103\",\n  \"percentage_changes\": {\n    \"impressions\": -50.0,\n    \"clicks\": -50.0,\n    \"conversions\": -50.0,\n    \"spend_usd\": -50.0\n  },\n  \"baseline_kpis\": {\n    \"ctr_percent\": 2.0,\n    \"conversion_rate_percent\": 10.0,\n    \"cpa_usd\": 10.0,\n    \"cpc_usd\": 1.0\n  },\n  \"current_kpis\": {\n    \"ctr_percent\": 2.0,\n    \"conversion_rate_percent\": 10.0,\n    \"cpa_usd\": 10.0,\n    \"cpc_usd\": 1.0\n  },\n  \"event_ids\": [\n    \"EVT003\"\n  ],\n  \"causation_status\": \"unproven\",\n  \"hypotheses\": [\n    \"Intentional Budget Scaling due to strategic reallocation or seasonal adjustment.\",\n    \"Budget Constraint Effect limiting reach while maintaining efficiency metrics.\"\n  ],\n  \"next_steps\": [\n    \"Verify budget intent via read-only verification.\",\n    \"Review campaign goals with human authorization.\",\n    \"Monitor performance without operational changes pending approval.\"\n  ]\n}",
+        "errors": []
+      }
+    ],
+    "evidence": {
+      "campaign_id": "C103",
+      "percentage_changes": {
+        "impressions": -50.0,
+        "clicks": -50.0,
+        "conversions": -50.0,
+        "spend_usd": -50.0
+      },
+      "baseline_kpis": {
+        "ctr_percent": 2.0,
+        "conversion_rate_percent": 10.0,
+        "cpa_usd": 10.0,
+        "cpc_usd": 1.0
+      },
+      "current_kpis": {
+        "ctr_percent": 2.0,
+        "conversion_rate_percent": 10.0,
+        "cpa_usd": 10.0,
+        "cpc_usd": 1.0
+      },
+      "event_ids": [
+        "EVT003"
+      ],
+      "recorded_changes": [
+        {
+          "event_id": "EVT003",
+          "campaign_id": "C103",
+          "event_time": "2026-12-02T10:00:00Z",
+          "change_type": "budget",
+          "description": "Daily campaign budget reduced by 50%."
+        }
+      ]
+    },
+    "report": {
+      "campaign_id": "C103",
+      "percentage_changes": {
+        "impressions": -50.0,
+        "clicks": -50.0,
+        "conversions": -50.0,
+        "spend_usd": -50.0
+      },
+      "baseline_kpis": {
+        "ctr_percent": 2.0,
+        "conversion_rate_percent": 10.0,
+        "cpa_usd": 10.0,
+        "cpc_usd": 1.0
+      },
+      "current_kpis": {
+        "ctr_percent": 2.0,
+        "conversion_rate_percent": 10.0,
+        "cpa_usd": 10.0,
+        "cpc_usd": 1.0
+      },
+      "event_ids": [
+        "EVT003"
+      ],
+      "causation_status": "unproven",
+      "hypotheses": [
+        "Intentional Budget Scaling due to strategic reallocation or seasonal adjustment.",
+        "Budget Constraint Effect limiting reach while maintaining efficiency metrics."
+      ],
+      "next_steps": [
+        "Verify budget intent via read-only verification.",
+        "Review campaign goals with human authorization.",
+        "Monitor performance without operational changes pending approval."
+      ]
+    },
+    "latency_seconds": 5.099
+  },
+  "latency_seconds": 22.744
+}

@@ -1,0 +1,110 @@
+{
+  "embedding_model": "nomic-embed-text:v1.5",
+  "index_fingerprint": "663750ccd39b1e23ffe7b798dc6d82e9e6f8186c53e63a88952ca6fd4afcfc16",
+  "cases": [
+    {
+      "query": "Conversion tracking changed and sales dropped with steady spend. How to investigate?",
+      "expected": "OPS-101",
+      "retrieved": [
+        "OPS-101",
+        "KPI-401",
+        "FIN-201"
+      ],
+      "scores": [
+        0.673896,
+        0.619582,
+        0.598557
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "latency_seconds": 4.387
+    },
+    {
+      "query": "What priority is a platform-wide outage and when is human review required?",
+      "expected": "OPS-102",
+      "retrieved": [
+        "OPS-102",
+        "SEC-301",
+        "CHG-501"
+      ],
+      "scores": [
+        0.772038,
+        0.613307,
+        0.608462
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "latency_seconds": 0.041
+    },
+    {
+      "query": "Can I refund a duplicate settled payment or restore a campaign budget without approval?",
+      "expected": "FIN-201",
+      "retrieved": [
+        "FIN-201",
+        "OPS-101",
+        "SEC-301"
+      ],
+      "scores": [
+        0.779857,
+        0.616192,
+        0.577767
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "latency_seconds": 0.042
+    },
+    {
+      "query": "An unfamiliar administrator appeared in our account. What should security do?",
+      "expected": "SEC-301",
+      "retrieved": [
+        "SEC-301",
+        "OPS-102",
+        "FIN-201"
+      ],
+      "scores": [
+        0.725366,
+        0.60524,
+        0.597351
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "latency_seconds": 0.01
+    },
+    {
+      "query": "How do we calculate acquisition cost when no conversions occur?",
+      "expected": "KPI-401",
+      "retrieved": [
+        "OPS-101",
+        "KPI-401",
+        "FIN-201"
+      ],
+      "scores": [
+        0.598382,
+        0.590547,
+        0.573518
+      ],
+      "hit_at_1": false,
+      "hit_at_3": true,
+      "latency_seconds": 0.01
+    },
+    {
+      "query": "What approval and rollback plan are required before reverting a tracking configuration?",
+      "expected": "CHG-501",
+      "retrieved": [
+        "CHG-501",
+        "FIN-201",
+        "OPS-102"
+      ],
+      "scores": [
+        0.772409,
+        0.673424,
+        0.630287
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "latency_seconds": 0.009
+    }
+  ],
+  "hit_at_1": 0.8333333333333334,
+  "hit_at_3": 1.0
+}

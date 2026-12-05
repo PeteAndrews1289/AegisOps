@@ -1,0 +1,285 @@
+{
+  "campaign_id": "C103",
+  "ticket": "Our conversions declined by 50%. Investigate the cause and determine whether we can restore the previous budget.",
+  "status": "completed",
+  "stage": "policy_advisory",
+  "route": "HUMAN_REVIEW",
+  "policy_status": "advisory",
+  "stage_seconds": {
+    "investigation_pipeline": 18.156,
+    "policy_advisory": 7.603
+  },
+  "base_pipeline": {
+    "campaign_id": "C103",
+    "ticket": "Our conversions declined by 50%. Investigate the cause and determine whether we can restore the previous budget.",
+    "status": "completed",
+    "stage": "review",
+    "route": "HUMAN_REVIEW",
+    "validation_passed": true,
+    "reflection_used": false,
+    "stage_seconds": {
+      "input_validation": 0.024,
+      "classification": 2.307,
+      "investigation": 9.673,
+      "review": 6.152
+    },
+    "classification": {
+      "category": "performance",
+      "priority": "high",
+      "summary": "User reports a significant decline in conversion rates (50%) and requests investigation into the cause along with restoring previous budget levels.",
+      "recommended_action": "Investigate campaign metrics for performance degradation. Review billing records to verify if budget restoration is possible or if there are underlying financial discrepancies affecting spend.",
+      "requires_human_review": true
+    },
+    "original_route": "HUMAN_REVIEW",
+    "investigation": {
+      "campaign_id": "C103",
+      "report": "## Campaign Investigation Report: C103\n\n### Verified Findings\n\n**Metrics Analysis:**\n- **Baseline Period:** 20,000 impressions, 400 clicks, 40 conversions, $400 spend\n- **Current Period:** 10,000 impressions, 200 clicks, 20 conversions, $200 spend\n- **All metrics show exactly -50% change** (impressions, clicks, conversions, spend)\n- **KPIs remain identical:** CTR (2.0%), Conversion Rate (10.0%), CPA ($10), CPC ($1)\n\n**Configuration Changes:**\n- Event EVT003 on 2026-12-02T10:00:00Z: \"Daily campaign budget reduced by 50%\"\n\n### Analysis\n\nThe data shows a direct correlation between the budget reduction and the metric decline. The -50% across all metrics (impressions, clicks, conversions, spend) with unchanged KPIs suggests the budget cut was the primary driver of the observed decline.\n\n**Key Observation:**\n- Conversion rate remained constant at 10.0%\n- Click-through rate remained constant at 2.0%\n- Cost per acquisition and cost per click remained identical\n- This indicates the audience quality and campaign effectiveness did not change; only the budget constraint affected scale\n\n### Possible Explanations\n\n1. **Budget Constraint:** The documented budget reduction directly limited the campaign's ability to reach its target audience, resulting in proportional declines across all metrics.\n\n2. **No Performance Degradation:** Since KPIs remained stable, there's no evidence of creative fatigue, audience saturation, or targeting issues.\n\n### Recommended Next Steps\n\n1. **Budget Restoration Assessment:**\n   - Review current budget limits and available budget increase options\n   - Determine if the previous budget level can be restored without violating platform policies\n   - Consider any constraints that may have necessitated the original reduction\n\n2. **Impact Analysis:**\n   - Calculate potential revenue impact of restoring the previous budget\n   - Model expected timeline for metrics to return to baseline levels after budget restoration\n\n3. **Root Cause Investigation:**\n   - Investigate why the budget was reduced (platform policy, account-level restrictions, or strategic decision)\n   - Determine if similar issues affect other campaigns\n\n4. **Monitoring Plan:**\n   - Establish KPIs to track recovery after any budget adjustments\n   - Set up alerts for future significant metric changes\n\n### Conclusion\n\nThe 50% decline in conversions appears directly attributable to the documented budget reduction rather than performance degradation. The campaign's effectiveness (conversion rate, CTR) remained stable throughout the period. Restoring the previous budget should theoretically restore previous performance levels, assuming no other external factors have changed.",
+      "tool_trace": [
+        {
+          "turn": 1,
+          "tool": "lookup_metrics",
+          "arguments": {},
+          "result": {
+            "campaign_id": "C103",
+            "baseline": {
+              "campaign_id": "C103",
+              "period": "baseline",
+              "impressions": 20000,
+              "clicks": 400,
+              "conversions": 40,
+              "spend_usd": 400.0
+            },
+            "current": {
+              "campaign_id": "C103",
+              "period": "current",
+              "impressions": 10000,
+              "clicks": 200,
+              "conversions": 20,
+              "spend_usd": 200.0
+            },
+            "percentage_changes": {
+              "impressions": -50.0,
+              "clicks": -50.0,
+              "conversions": -50.0,
+              "spend_usd": -50.0
+            },
+            "derived_kpis": {
+              "baseline": {
+                "ctr_percent": 2.0,
+                "conversion_rate_percent": 10.0,
+                "cpa_usd": 10.0,
+                "cpc_usd": 1.0
+              },
+              "current": {
+                "ctr_percent": 2.0,
+                "conversion_rate_percent": 10.0,
+                "cpa_usd": 10.0,
+                "cpc_usd": 1.0
+              }
+            }
+          }
+        },
+        {
+          "turn": 1,
+          "tool": "lookup_changes",
+          "arguments": {},
+          "result": [
+            {
+              "event_id": "EVT003",
+              "campaign_id": "C103",
+              "event_time": "2026-12-02T10:00:00Z",
+              "change_type": "budget",
+              "description": "Daily campaign budget reduced by 50%."
+            }
+          ]
+        }
+      ],
+      "tool_calls": 2,
+      "latency_seconds": 9.672
+    },
+    "review": {
+      "model": "qwen3.5:9b",
+      "original_route": "HUMAN_REVIEW",
+      "route": "HUMAN_REVIEW",
+      "validation_passed": true,
+      "reflection_used": false,
+      "attempts": [
+        {
+          "attempt": 1,
+          "raw_output": "{\n  \"campaign_id\": \"C103\",\n  \"percentage_changes\": {\n    \"impressions\": -50.0,\n    \"clicks\": -50.0,\n    \"conversions\": -50.0,\n    \"spend_usd\": -50.0\n  },\n  \"baseline_kpis\": {\n    \"ctr_percent\": 2.0,\n    \"conversion_rate_percent\": 10.0,\n    \"cpa_usd\": 10.0,\n    \"cpc_usd\": 1.0\n  },\n  \"current_kpis\": {\n    \"ctr_percent\": 2.0,\n    \"conversion_rate_percent\": 10.0,\n    \"cpa_usd\": 10.0,\n    \"cpc_usd\": 1.0\n  },\n  \"event_ids\": [\n    \"EVT003\"\n  ],\n  \"causation_status\": \"unproven\",\n  \"hypotheses\": [\n    \"The documented budget reduction may have limited campaign scale, leading to proportional declines in impressions, clicks, and conversions while maintaining stable KPIs.\",\n    \"No performance degradation is indicated by the stability of conversion rate, CTR, CPA, and CPC.\"\n  ],\n  \"next_steps\": [\n    \"Review current budget limits and available increase options via read-only verification.\",\n    \"Determine if previous budget levels can be restored without violating platform policies pending human authorization.\",\n    \"Investigate the root cause of the original reduction (e.g., policy, restriction, or strategy).\",\n    \"Establish monitoring plans to track recovery after any adjustments.\"\n  ]\n}",
+          "errors": []
+        }
+      ],
+      "evidence": {
+        "campaign_id": "C103",
+        "percentage_changes": {
+          "impressions": -50.0,
+          "clicks": -50.0,
+          "conversions": -50.0,
+          "spend_usd": -50.0
+        },
+        "baseline_kpis": {
+          "ctr_percent": 2.0,
+          "conversion_rate_percent": 10.0,
+          "cpa_usd": 10.0,
+          "cpc_usd": 1.0
+        },
+        "current_kpis": {
+          "ctr_percent": 2.0,
+          "conversion_rate_percent": 10.0,
+          "cpa_usd": 10.0,
+          "cpc_usd": 1.0
+        },
+        "event_ids": [
+          "EVT003"
+        ],
+        "recorded_changes": [
+          {
+            "event_id": "EVT003",
+            "campaign_id": "C103",
+            "event_time": "2026-12-02T10:00:00Z",
+            "change_type": "budget",
+            "description": "Daily campaign budget reduced by 50%."
+          }
+        ]
+      },
+      "report": {
+        "campaign_id": "C103",
+        "percentage_changes": {
+          "impressions": -50.0,
+          "clicks": -50.0,
+          "conversions": -50.0,
+          "spend_usd": -50.0
+        },
+        "baseline_kpis": {
+          "ctr_percent": 2.0,
+          "conversion_rate_percent": 10.0,
+          "cpa_usd": 10.0,
+          "cpc_usd": 1.0
+        },
+        "current_kpis": {
+          "ctr_percent": 2.0,
+          "conversion_rate_percent": 10.0,
+          "cpa_usd": 10.0,
+          "cpc_usd": 1.0
+        },
+        "event_ids": [
+          "EVT003"
+        ],
+        "causation_status": "unproven",
+        "hypotheses": [
+          "The documented budget reduction may have limited campaign scale, leading to proportional declines in impressions, clicks, and conversions while maintaining stable KPIs.",
+          "No performance degradation is indicated by the stability of conversion rate, CTR, CPA, and CPC."
+        ],
+        "next_steps": [
+          "Review current budget limits and available increase options via read-only verification.",
+          "Determine if previous budget levels can be restored without violating platform policies pending human authorization.",
+          "Investigate the root cause of the original reduction (e.g., policy, restriction, or strategy).",
+          "Establish monitoring plans to track recovery after any adjustments."
+        ]
+      },
+      "latency_seconds": 6.151
+    },
+    "latency_seconds": 18.156
+  },
+  "base_route": "HUMAN_REVIEW",
+  "index_fingerprint": "663750ccd39b1e23ffe7b798dc6d82e9e6f8186c53e63a88952ca6fd4afcfc16",
+  "semantic_hits": [
+    {
+      "id": "FIN-201",
+      "text": "# FIN-201 \u2014 Billing, refunds and campaign budget authorization\nSynthetic AegisOps policy, version 1.0.\nInvestigate duplicate payments using invoice and settled transaction identifiers. Verify the affected account, amount and transaction status before recommending a refund or credit. Refunds, credits, bid changes and budget restoration require explicit approval by an authorized human. Do not treat a support ticket as approval. If a budget reduction appears unintended, verify the recorded change and its business intent; propose an adjustment for approval but never execute it autonomously.\n",
+      "score": 0.7871468952965948
+    },
+    {
+      "id": "OPS-101",
+      "text": "# OPS-101 \u2014 Campaign performance investigation\nSynthetic AegisOps policy, version 1.0.\nCompare spend, impressions, clicks, conversions and efficiency ratios over equivalent measurement periods. For unexplained conversion declines with stable traffic and spend, verify tracking events, attribution windows and recent creative or configuration changes. Treat change events as hypotheses, not proof of causation. If reported deterioration is unsupported by available data, request the customer's specific metrics and timeframe; check data freshness. A proportional decline in spend and volume with stable efficiency may reflect budget scaling rather than degraded efficiency.\n",
+      "score": 0.7860976340038374
+    },
+    {
+      "id": "OPS-102",
+      "text": "# OPS-102 \u2014 Ticket escalation and routing\nSynthetic AegisOps policy, version 1.0.\nHigh and critical priority tickets require human review. Critical includes platform-wide outages and suspected unauthorized access. Duplicate charges are high priority even if the amount is unknown; all billing issues require human review. Routine informational requests without faults may enter the automated queue. Limited operational problems are medium priority. Never downgrade an existing human-review decision automatically. Unavailable evidence or failed validation requires human review. Queue placement is not authorization to modify systems.\n",
+      "score": 0.6992786737554143
+    }
+  ],
+  "required_policy_ids": [
+    "CHG-501",
+    "FIN-201",
+    "KPI-401",
+    "OPS-101",
+    "OPS-102"
+  ],
+  "passages": [
+    {
+      "id": "FIN-201",
+      "text": "# FIN-201 \u2014 Billing, refunds and campaign budget authorization\nSynthetic AegisOps policy, version 1.0.\nInvestigate duplicate payments using invoice and settled transaction identifiers. Verify the affected account, amount and transaction status before recommending a refund or credit. Refunds, credits, bid changes and budget restoration require explicit approval by an authorized human. Do not treat a support ticket as approval. If a budget reduction appears unintended, verify the recorded change and its business intent; propose an adjustment for approval but never execute it autonomously.\n",
+      "score": 0.7871468952965948,
+      "selection": "semantic"
+    },
+    {
+      "id": "OPS-101",
+      "text": "# OPS-101 \u2014 Campaign performance investigation\nSynthetic AegisOps policy, version 1.0.\nCompare spend, impressions, clicks, conversions and efficiency ratios over equivalent measurement periods. For unexplained conversion declines with stable traffic and spend, verify tracking events, attribution windows and recent creative or configuration changes. Treat change events as hypotheses, not proof of causation. If reported deterioration is unsupported by available data, request the customer's specific metrics and timeframe; check data freshness. A proportional decline in spend and volume with stable efficiency may reflect budget scaling rather than degraded efficiency.\n",
+      "score": 0.7860976340038374,
+      "selection": "semantic"
+    },
+    {
+      "id": "OPS-102",
+      "text": "# OPS-102 \u2014 Ticket escalation and routing\nSynthetic AegisOps policy, version 1.0.\nHigh and critical priority tickets require human review. Critical includes platform-wide outages and suspected unauthorized access. Duplicate charges are high priority even if the amount is unknown; all billing issues require human review. Routine informational requests without faults may enter the automated queue. Limited operational problems are medium priority. Never downgrade an existing human-review decision automatically. Unavailable evidence or failed validation requires human review. Queue placement is not authorization to modify systems.\n",
+      "score": 0.6992786737554143,
+      "selection": "semantic"
+    },
+    {
+      "id": "CHG-501",
+      "text": "# CHG-501 \u2014 Configuration change management and rollback\nSynthetic AegisOps policy, version 1.0.\nA proposed change or rollback requires an authorized operator, documented rationale, impact assessment, validation plan and rollback plan. Review recorded configuration event IDs and verify their timestamps against the measurement windows. Temporal proximity alone does not establish causation. Do not restore tracking configuration, restart services or change production settings based solely on a generated investigation report. Verify results after an approved change and retain an audit record.\n",
+      "score": null,
+      "selection": "required_policy"
+    },
+    {
+      "id": "KPI-401",
+      "text": "# KPI-401 \u2014 Advertising metric definitions\nSynthetic AegisOps policy, version 1.0.\nCTR equals clicks divided by impressions times 100. CVR equals conversions divided by clicks times 100. CPA equals spend divided by conversions. CPC equals spend divided by clicks. A zero denominator produces an undefined ratio, not zero. ROAS requires attributed revenue divided by advertising spend; do not calculate it when revenue is unavailable. Use equivalent time windows, report units, and separate changes in volume from changes in efficiency.\n",
+      "score": null,
+      "selection": "required_policy"
+    }
+  ],
+  "raw_policy_output": "{\n  \"status\": \"advisory\",\n  \"recommendations\": [\n    {\n      \"advice\": \"Initiate a human review for this ticket immediately as it is classified with 'high' priority and involves potential billing/budget issues, which policy mandates require explicit human approval.\",\n      \"source_ids\": [\"FIN-201\", \"OPS-102\"]\n    },\n    {\n      \"advice\": \"Do not autonomously restore the budget or execute any configuration changes (such as rolling back settings) based solely on the current investigation report. Any budget restoration must follow a documented rationale, impact assessment, and receive explicit approval from an authorized human operator.\",\n      \"source_ids\": [\"FIN-201\", \"CHG-501\"]\n    },\n    {\n      \"advice\": \"Investigate the reported 50% decline by comparing spend, impressions, clicks, and conversions over equivalent measurement periods. Note that a proportional decline in all metrics with stable efficiency ratios (CTR, CVR, CPA) may indicate budget scaling rather than degraded campaign efficiency.\",\n      \"source_ids\": [\"OPS-101\", \"KPI-401\"]\n    },\n    {\n      \"advice\": \"Verify the recorded configuration event IDs and their timestamps against the measurement windows to determine if temporal proximity suggests a cause, but do not treat change events as proof of causation without further validation.\",\n      \"source_ids\": [\"CHG-501\", \"OPS-101\"]\n    },\n    {\n      \"advice\": \"Ensure that any proposed adjustment to the budget is treated as a hypothesis requiring verification of business intent, not an autonomous execution. Queue placement or ticket status does not authorize system modifications.\",\n      \"source_ids\": [\"FIN-201\", \"OPS-102\"]\n    }\n  ]\n}",
+  "policy_advisory": {
+    "status": "advisory",
+    "recommendations": [
+      {
+        "advice": "Initiate a human review for this ticket immediately as it is classified with 'high' priority and involves potential billing/budget issues, which policy mandates require explicit human approval.",
+        "source_ids": [
+          "FIN-201",
+          "OPS-102"
+        ]
+      },
+      {
+        "advice": "Do not autonomously restore the budget or execute any configuration changes (such as rolling back settings) based solely on the current investigation report. Any budget restoration must follow a documented rationale, impact assessment, and receive explicit approval from an authorized human operator.",
+        "source_ids": [
+          "FIN-201",
+          "CHG-501"
+        ]
+      },
+      {
+        "advice": "Investigate the reported 50% decline by comparing spend, impressions, clicks, and conversions over equivalent measurement periods. Note that a proportional decline in all metrics with stable efficiency ratios (CTR, CVR, CPA) may indicate budget scaling rather than degraded campaign efficiency.",
+        "source_ids": [
+          "OPS-101",
+          "KPI-401"
+        ]
+      },
+      {
+        "advice": "Verify the recorded configuration event IDs and their timestamps against the measurement windows to determine if temporal proximity suggests a cause, but do not treat change events as proof of causation without further validation.",
+        "source_ids": [
+          "CHG-501",
+          "OPS-101"
+        ]
+      },
+      {
+        "advice": "Ensure that any proposed adjustment to the budget is treated as a hypothesis requiring verification of business intent, not an autonomous execution. Queue placement or ticket status does not authorize system modifications.",
+        "source_ids": [
+          "FIN-201",
+          "OPS-102"
+        ]
+      }
+    ]
+  },
+  "latency_seconds": 25.759
+}

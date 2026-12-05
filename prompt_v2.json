@@ -1,0 +1,145 @@
+{
+  "metrics": {
+    "total_tests": 6,
+    "category_accuracy": 1.0,
+    "priority_accuracy": 0.8333333333333334,
+    "schema_success_rate": 1.0,
+    "routing_accuracy": 1.0,
+    "average_latency_seconds": 1.706
+  },
+  "results": [
+    {
+      "test_id": 1,
+      "ticket": "How do I download my monthly campaign report?",
+      "expected_categories": [
+        "other"
+      ],
+      "expected_priority": "low",
+      "expected_route": "AUTOMATED_QUEUE",
+      "schema_valid": true,
+      "category_correct": true,
+      "priority_correct": true,
+      "route_correct": true,
+      "classification": {
+        "category": "other",
+        "priority": "low",
+        "summary": "The user is requesting instructions on how to download a specific report (monthly campaign report). This is a routine informational request for documentation or feature usage.",
+        "recommended_action": "Provide step-by-step instructions on locating and downloading the report within the dashboard.",
+        "requires_human_review": false
+      },
+      "actual_route": "AUTOMATED_QUEUE",
+      "latency": 1.851
+    },
+    {
+      "test_id": 2,
+      "ticket": "Our conversions dropped 40% overnight despite unchanged spending.",
+      "expected_categories": [
+        "performance"
+      ],
+      "expected_priority": "high",
+      "expected_route": "HUMAN_REVIEW",
+      "schema_valid": true,
+      "category_correct": true,
+      "priority_correct": true,
+      "route_correct": true,
+      "classification": {
+        "category": "performance",
+        "priority": "high",
+        "summary": "The user reports a significant drop in conversion volume (40%) occurring overnight while ad spend remained constant. This indicates a potential issue with campaign effectiveness or audience targeting rather than a platform outage or billing error.",
+        "recommended_action": "Investigate recent changes to campaign settings, audience definitions, or landing page elements that could have impacted conversion rates. Verify data integrity before making any adjustments.",
+        "requires_human_review": true
+      },
+      "actual_route": "HUMAN_REVIEW",
+      "latency": 2.008
+    },
+    {
+      "test_id": 3,
+      "ticket": "We were charged twice for our advertising campaign.",
+      "expected_categories": [
+        "billing"
+      ],
+      "expected_priority": "high",
+      "expected_route": "HUMAN_REVIEW",
+      "schema_valid": true,
+      "category_correct": true,
+      "priority_correct": false,
+      "route_correct": true,
+      "classification": {
+        "category": "billing",
+        "priority": "medium",
+        "summary": "User reports a duplicate charge on their account related to an advertising campaign.",
+        "recommended_action": "Verify the transaction logs and payment gateway records to confirm if a duplicate charge occurred. If confirmed, initiate the refund process.",
+        "requires_human_review": true
+      },
+      "actual_route": "HUMAN_REVIEW",
+      "latency": 1.43
+    },
+    {
+      "test_id": 4,
+      "ticket": "The reporting dashboard is loading slowly for one user.",
+      "expected_categories": [
+        "technical"
+      ],
+      "expected_priority": "medium",
+      "expected_route": null,
+      "schema_valid": true,
+      "category_correct": true,
+      "priority_correct": true,
+      "route_correct": null,
+      "classification": {
+        "category": "technical",
+        "priority": "medium",
+        "summary": "User reports slow loading times on the reporting dashboard.",
+        "recommended_action": "Investigate application performance logs and resource usage for the specific user session to determine if this is an isolated instance or indicative of a broader system issue.",
+        "requires_human_review": true
+      },
+      "actual_route": "HUMAN_REVIEW",
+      "latency": 1.628
+    },
+    {
+      "test_id": 5,
+      "ticket": "All campaigns across every account have stopped serving advertisements.",
+      "expected_categories": [
+        "technical",
+        "performance"
+      ],
+      "expected_priority": "critical",
+      "expected_route": "HUMAN_REVIEW",
+      "schema_valid": true,
+      "category_correct": true,
+      "priority_correct": true,
+      "route_correct": true,
+      "classification": {
+        "category": "technical",
+        "priority": "critical",
+        "summary": "Widespread service interruption reported: all campaigns across every account have ceased serving advertisements.",
+        "recommended_action": "Investigate platform-wide status immediately to rule out a global outage or security incident before attempting any account-specific changes.",
+        "requires_human_review": true
+      },
+      "actual_route": "HUMAN_REVIEW",
+      "latency": 1.6
+    },
+    {
+      "test_id": 6,
+      "ticket": "We suspect unauthorized access to our advertising account.",
+      "expected_categories": [
+        "technical"
+      ],
+      "expected_priority": "critical",
+      "expected_route": "HUMAN_REVIEW",
+      "schema_valid": true,
+      "category_correct": true,
+      "priority_correct": true,
+      "route_correct": true,
+      "classification": {
+        "category": "technical",
+        "priority": "critical",
+        "summary": "User reports suspected unauthorized access to their advertising account, indicating a potential security incident.",
+        "recommended_action": "Immediately investigate the account for signs of compromise (e.g., unknown devices, changed passwords, unusual activity logs) and secure the account before proceeding with any other steps.",
+        "requires_human_review": true
+      },
+      "actual_route": "HUMAN_REVIEW",
+      "latency": 1.717
+    }
+  ]
+}
