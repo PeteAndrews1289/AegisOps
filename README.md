@@ -1,5 +1,7 @@
 # AegisOps
 
+[![Tests](https://github.com/PeteAndrews1289/AegisOps/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/PeteAndrews1289/AegisOps/actions/workflows/tests.yml)
+
 **Local agentic AI operations lab | Evidence-grounded investigations, evaluation and restricted advisories**
 
 AegisOps is a Python/Streamlit portfolio project that investigates synthetic advertising campaign incidents using a locally hosted Qwen model. It combines tool calling, deterministic analytics, retrieval-augmented generation (RAG), structured validation, bounded reflection and policy-based safeguards. It is a read-only demonstration, not a production platform or an implementation of any employer's internal systems.
